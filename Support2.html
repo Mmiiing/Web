@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>소소팝업 — 맨날 똑같은 팝업 가게?</title>
+  <link rel="preload" href="fonts/HSSanTokki2.0(2024).ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="hero-section-patch.css">
+</head>
+<body>
+  <!--헤더-->
+  <div id="header-container" style="margin-bottom: 56px;"></div>
+
+  <!-- 기본 섹션 구조 -->
+  <div class="section" data-observe style="min-height: 10vw;">
+    <div class="section-label">
+      <div class="bullet"></div>
+      <span>나만 아는 팝업을 추천해 주세요!</span>      
+    </div>
+    <h2 class="section-heading">
+      소소한 팝업 제보
+    </h2>
+  </div>
+
+  <div style="background: #FFFEF9;">
+    <!-- Main Content -->
+    <div class="section">
+      <div class="support-container">
+        <form id="popupForm">
+          <!-- 브랜드명 -->
+          <div class="form-group">
+            <div class="form-label">
+              <span>브랜드명</span>
+              <span class="required">*</span>
+            </div>
+            <input type="text" class="form-input" placeholder="브랜드명을 입력해주세요." required>
+          </div>
+
+          <!-- 팝업명 -->
+          <div class="form-group">
+            <div class="form-label">
+              <span>팝업명</span>
+              <span class="required">*</span>
+            </div>
+            <input type="text" class="form-input" placeholder="팝업스토어 이름을 입력해주세요." required>
+          </div>
+
+          <!-- 주소 -->
+          <div class="form-group">
+            <div class="form-label">
+              <span>주소</span>
+              <span class="required">*</span>
+            </div>
+            <input type="text" class="form-input" placeholder="상세주소를 입력해주세요" required>
+          </div>
+
+          <!-- 기간 -->
+          <div class="form-group">
+            <div class="form-label">
+              <span>기간</span>
+              <span class="required">*</span>
+            </div>
+            <input type="text" class="form-input" placeholder="0000.00.00~0000.00.00" required>
+          </div>
+
+          <!-- 기타 정보 -->
+          <div class="form-group">
+            <div class="form-label">
+              <span>기타 정보</span>
+            </div>
+            <textarea class="form-textarea" placeholder="기타 정보를 입력해주세요."></textarea>
+          </div>
+
+          <!-- 사진 첨부 -->
+          <div class="file-upload-section">
+            <div class="file-upload-header">
+              <h3>사진을 첨부해주세요.</h3>
+              <span class="file-limit">(10MB 이하 용량제한)</span>
+            </div>
+            <div class="file-upload-box">
+              <div class="file-upload-icon"></div>
+              <input type="file" accept="image/*" style="display: none;">
+            </div>
+          </div>
+
+          <!-- 제출 버튼 -->
+          <button type="submit" class="submit-btn">팝업스토어 제보하기</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!--푸터-->
+  <div style="margin-top:56px;" id="footer-container"></div> 
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>썰푸드 — 나를 음식 캐릭터로!</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700;900&family=Noto+Sans+KR:wght@300;400;500;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+/* ══ TOKENS ══ */
+:root{
+  --cream:#FDF8F0;--warm:#FFFCF5;
+  --p:#FF6B6B;--p2:#FF8E8E;--p3:#E85555;
+  --y:#FFD93D;--y2:#FFA500;
+  --g:#6BCB77;--g2:#4CAF50;
+  --b:#4D96FF;--b2:#2979FF;
+  --br:#3D2008;--br2:#6B3A1F;
+  --td:#2D1A0E;--tm:#7A4A28;--tl:#B8895A;
+  --sh:rgba(61,32,8,.10);
+  --px:16px;--gap:12px;--r:16px;
+  --fs-xs:11px;--fs-sm:13px;--fs-base:15px;--fs-md:17px;--fs-lg:22px;--fs-xl:28px;
+}
+@media(min-width:480px){
+  :root{--px:24px;--gap:14px;--fs-sm:14px;--fs-md:18px;--fs-lg:24px;--fs-xl:32px;}
+}
+@media(min-width:768px){
+  :root{--px:32px;--gap:16px;--fs-lg:28px;--fs-xl:38px;}
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{height:100%;}
+body{
+  min-height:100%;
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:var(--fs-base);
+  background:var(--cream);color:var(--td);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+@media(min-width:768px){
+  html,body{height:100%;overflow:hidden;}
+  body{
+    background:#1C0A02;
+    display:flex;align-items:center;justify-content:center;
+  }
+}
+
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 0%,rgba(255,107,107,.08) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 90%,rgba(255,217,61,.10) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 30% at 60% 30%,rgba(107,203,119,.06) 0%,transparent 70%);
+}
+
+#floats{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+#floats span{position:absolute;font-size:1.3rem;opacity:.07;animation:fup linear infinite;}
+@keyframes fup{
+  0%{transform:translateY(105vh) rotate(-10deg);opacity:0;}
+  8%{opacity:.07;}92%{opacity:.07;}
+  100%{transform:translateY(-10vh) rotate(20deg);opacity:0;}
+}
+
+#stage{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  background:var(--cream);
+  padding-top:env(safe-area-inset-top);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@media(min-width:768px){
+  #stage{
+    position:relative;inset:auto;
+    width:430px;height:min(860px,92vh);
+    border-radius:44px;
+    box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 100px rgba(0,0,0,.7),0 10px 30px rgba(0,0,0,.4);
+    overflow:hidden;margin:auto;
+  }
+  #stage::before{
+    content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);
+    width:72px;height:4px;background:rgba(61,32,8,.18);border-radius:100px;z-index:100;pointer-events:none;
+  }
+}
+
+#topBar{flex-shrink:0;height:5px;background:rgba(176,120,72,.12);}
+#topFill{
+  height:100%;width:0%;
+  background:linear-gradient(to right,var(--y),var(--p));
+  border-radius:0 4px 4px 0;
+  transition:width .5s cubic-bezier(.4,0,.2,1);
+}
+
+#stepLabel{
+  flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+  padding:12px var(--px) 0;min-height:44px;
+}
+.back-btn{
+  display:flex;align-items:center;gap:5px;
+  background:none;border:none;
+  font-size:var(--fs-sm);font-weight:700;color:var(--tl);cursor:pointer;
+  padding:8px 0;min-width:60px;transition:color .2s;
+}
+.back-btn:active{color:var(--p);}
+@media(hover:hover){.back-btn:hover{color:var(--p);}}
+.back-btn.hidden{visibility:hidden;pointer-events:none;}
+#stepText{font-size:var(--fs-xs);font-weight:700;letter-spacing:1.5px;color:var(--tl);}
+
+#slides{flex:1;position:relative;overflow:hidden;}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:16px var(--px) 0;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  opacity:0;pointer-events:none;
+  transform:translateX(60px);
+  transition:opacity .38s cubic-bezier(.4,0,.2,1),transform .38s cubic-bezier(.4,0,.2,1);
+  scrollbar-width:none;
+}
+.slide::-webkit-scrollbar{display:none;}
+.slide-inner{width:100%;max-width:560px;padding-bottom:100px;overflow-x:hidden;}
+
+.sec-badge{
+  display:inline-flex;align-items:center;
+  background:rgba(255,107,107,.12);color:var(--p3);
+  font-size:var(--fs-xs);font-weight:700;letter-spacing:1.5px;
+  padding:4px 12px;border-radius:100px;margin-bottom:12px;
+}
+.sec-icon-big{font-size:2.2rem;display:block;margin-bottom:8px;}
+.sec-title{
+  font-family:'Noto Serif KR',serif;
+  font-size:var(--fs-lg);font-weight:900;color:var(--br);
+  line-height:1.3;margin-bottom:6px;
+}
+.sec-title em{color:var(--p);font-style:normal;}
+.sec-hint{font-size:var(--fs-sm);color:var(--tl);line-height:1.65;margin-bottom:22px;}
+
+.field{margin-bottom:22px;}
+.field:last-child{margin-bottom:0;}
+.field-label{
+  font-size:var(--fs-xs);font-weight:700;letter-spacing:.5px;color:var(--tm);
+  margin-bottom:9px;display:flex;align-items:center;gap:5px;text-transform:uppercase;
+}
+
+.chip-grid{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:9px 15px;background:var(--warm);
+  border:2px solid rgba(176,120,72,.22);border-radius:100px;
+  font-size:var(--fs-sm);font-weight:600;color:var(--br2);
+  cursor:pointer;transition:all .15s;user-select:none;min-height:42px;white-space:nowrap;
+}
+@media(hover:hover){.chip:hover{border-color:var(--p2);background:#FFF0F0;}}
+.chip:active{transform:scale(.97);}
+.chip.sel{border-color:var(--p);background:var(--p);color:#fff;box-shadow:0 3px 12px rgba(255,107,107,.32);}
+
+.card-options{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);}
+@media(max-width:360px){.card-options{grid-template-columns:1fr;}}
+.card-opt{
+  padding:14px 13px;background:var(--warm);
+  border:2px solid rgba(176,120,72,.18);border-radius:var(--r);
+  cursor:pointer;transition:all .15s;text-align:left;min-height:90px;
+}
+@media(hover:hover){.card-opt:hover{border-color:var(--p2);background:#FFF5F5;}}
+.card-opt:active{transform:scale(.98);}
+.card-opt.sel{border-color:var(--p);background:#FFF0F0;box-shadow:0 3px 14px rgba(255,107,107,.18);}
+.co-emoji{font-size:1.5rem;display:block;margin-bottom:6px;}
+.co-label{font-size:var(--fs-sm);font-weight:700;color:var(--br);margin-bottom:2px;line-height:1.3;}
+.co-desc{font-size:12px;color:var(--tl);line-height:1.4;}
+
+.toggle-rows{display:grid;gap:8px;}
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;background:var(--warm);
+  border:1.5px solid rgba(176,120,72,.18);border-radius:var(--r);gap:10px;min-height:52px;
+}
+.toggle-lbl{font-size:var(--fs-sm);font-weight:600;color:var(--br2);flex:1;}
+.toggle-sw{display:flex;background:rgba(176,120,72,.10);border-radius:100px;overflow:hidden;border:1.5px solid rgba(176,120,72,.15);flex-shrink:0;}
+.toggle-sw button{
+  padding:7px 13px;border:none;background:transparent;
+  font-size:12px;font-weight:700;color:var(--tl);
+  cursor:pointer;transition:all .15s;border-radius:100px;min-width:58px;min-height:36px;
+}
+.toggle-sw button.on{background:var(--p);color:#fff;box-shadow:0 2px 8px rgba(255,107,107,.3);}
+
+.range-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--tl);margin-bottom:10px;}
+.range-row{display:flex;align-items:center;gap:10px;}
+input[type=range]{
+  -webkit-appearance:none;width:100%;height:6px;
+  background:linear-gradient(to right,var(--p) 0%,var(--p) var(--pct,50%),rgba(176,120,72,.18) var(--pct,50%),rgba(176,120,72,.18) 100%);
+  border-radius:100px;outline:none;cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:28px;height:28px;
+  background:var(--p);border-radius:50%;
+  box-shadow:0 2px 10px rgba(255,107,107,.45);border:3px solid #fff;cursor:pointer;
+}
+.range-val{flex-shrink:0;min-width:68px;padding:7px 10px;text-align:center;background:var(--p);color:#fff;font-size:12px;font-weight:700;border-radius:8px;white-space:nowrap;}
+
+.free-input{
+  width:100%;padding:14px;
+  font-family:'Noto Sans KR',sans-serif;font-size:var(--fs-base);
+  color:var(--td);background:var(--warm);
+  border:2px solid rgba(176,120,72,.22);border-radius:var(--r);
+  resize:none;outline:none;line-height:1.7;transition:border-color .2s;
+}
+.free-input:focus{border-color:var(--p);}
+.free-input::placeholder{color:var(--tl);}
+.char-count{text-align:right;font-size:12px;color:var(--tl);margin-top:5px;}
+
+/* ── MBTI ── */
+.mbti-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
+.mbti-btn{
+  padding:13px 8px;text-align:center;
+  background:var(--warm);
+  border:2px solid rgba(176,120,72,.22);
+  border-radius:12px;
+  font-size:var(--fs-sm);font-weight:700;color:var(--br2);
+  cursor:pointer;transition:all .15s;user-select:none;
+  min-height:46px;line-height:1.3;
+}
+@media(hover:hover){.mbti-btn:hover{border-color:var(--p2);background:#FFF0F0;}}
+.mbti-btn:active{transform:scale(.97);}
+.mbti-btn.sel{border-color:var(--p);background:var(--p);color:#fff;box-shadow:0 3px 10px rgba(255,107,107,.28);}
+.mbti-result{
+  margin-top:10px;
+  background:linear-gradient(135deg,#FFF0F0,#FFF8F2);
+  border:1.5px solid rgba(255,107,107,.2);
+  border-radius:12px;padding:12px 14px;
+  text-align:center;min-height:44px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.mbti-skip-hint{font-size:11px;color:var(--tl);margin-top:6px;text-align:center;}
+
+#bottomNav{
+  flex-shrink:0;padding:10px var(--px) 16px;
+  background:linear-gradient(to top,var(--cream) 60%,transparent);
+  position:relative;z-index:20;
+}
+.next-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:560px;margin:0 auto;padding:17px;
+  background:linear-gradient(135deg,var(--p),var(--p3));
+  color:#fff;font-family:'Noto Sans KR',sans-serif;
+  font-size:var(--fs-base);font-weight:700;border:none;border-radius:16px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(255,107,107,.35);transition:box-shadow .2s,transform .15s;min-height:54px;
+}
+@media(hover:hover){.next-btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,107,107,.44);}}
+.next-btn:active{transform:scale(.98);}
+.next-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;}
+
+#heroSlide{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:32px var(--px);
+  position:absolute;inset:0;
+  transition:opacity .45s,transform .45s;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,var(--p),var(--y2));
+  color:#fff;font-size:var(--fs-xs);font-weight:700;letter-spacing:2px;
+  padding:5px 16px;border-radius:100px;
+  box-shadow:0 4px 16px rgba(255,107,107,.35);margin-bottom:18px;
+}
+.hero-emoji{
+  font-size:4rem;display:block;margin-bottom:14px;
+  animation:heroBounce 2s ease-in-out infinite;
+}
+@keyframes heroBounce{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-10px) rotate(3deg);}}
+.hero h1{
+  font-family:'Noto Serif KR',serif;font-size:var(--fs-xl);
+  font-weight:900;color:var(--br);line-height:1.4;
+  letter-spacing:-.01em;word-break:keep-all;margin-bottom:14px;
+}
+.hero h1 em{color:var(--p);font-style:normal;position:relative;}
+.hero h1 em::after{
+  content:'';position:absolute;bottom:2px;left:0;right:0;
+  height:4px;background:var(--y);border-radius:3px;opacity:.55;
+}
+.hero p{font-size:var(--fs-sm);color:var(--tl);line-height:1.9;word-break:keep-all;max-width:300px;margin:0 auto 26px;}
+.hero-start{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--p),var(--p3));
+  color:#fff;font-size:var(--fs-base);font-weight:700;
+  padding:15px 36px;border-radius:100px;border:none;cursor:pointer;
+  box-shadow:0 8px 26px rgba(255,107,107,.40);transition:all .2s;min-height:52px;
+}
+@media(hover:hover){.hero-start:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(255,107,107,.46);}}
+.hero-start:active{transform:scale(.97);}
+.hero-deco{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;justify-content:center;}
+.deco-card{
+  background:var(--warm);border:1.5px solid rgba(176,120,72,.18);
+  border-radius:12px;padding:8px 13px;
+  font-size:13px;color:var(--tm);font-weight:600;
+  display:flex;align-items:center;gap:5px;
+}
+
+#loadSlide{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:40px var(--px);z-index:30;background:var(--cream);
+}
+.load-emoji{font-size:5rem;display:block;animation:loadB .7s ease-in-out infinite alternate;}
+@keyframes loadB{from{transform:translateY(0) rotate(-5deg);}to{transform:translateY(-14px) rotate(5deg);}}
+.load-title{font-family:'Noto Serif KR',serif;font-size:var(--fs-md);font-weight:900;color:var(--br);margin:18px 0 7px;}
+.load-sub{font-size:var(--fs-sm);color:var(--tl);margin-bottom:26px;}
+.load-steps{display:flex;flex-direction:column;gap:9px;max-width:280px;margin:0 auto;}
+.load-step{
+  padding:10px 16px;background:var(--warm);border-radius:100px;
+  font-size:var(--fs-sm);color:var(--tl);border:1px solid rgba(176,120,72,.18);
+  animation:sf 2.4s ease-in-out infinite;
+}
+.load-step:nth-child(2){animation-delay:.8s;}
+.load-step:nth-child(3){animation-delay:1.6s;}
+.load-step:nth-child(4){animation-delay:2.4s;}
+@keyframes sf{0%,100%{opacity:.3;}50%{opacity:1;color:var(--p);border-color:var(--p2);}}
+
+#resultSlide{
+  position:absolute;inset:0;display:none;
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  z-index:25;scrollbar-width:none;background:#FFF5F5;
+}
+#resultSlide::-webkit-scrollbar{display:none;}
+.result-hero-area{text-align:center;padding:28px var(--px) 16px;}
+.result-pill{
+  display:inline-block;background:linear-gradient(135deg,var(--p),var(--y2));
+  color:#fff;font-size:var(--fs-xs);font-weight:700;letter-spacing:2px;
+  padding:5px 16px;border-radius:100px;margin-bottom:12px;
+}
+.result-h{font-family:'Noto Serif KR',serif;font-size:var(--fs-lg);font-weight:900;color:var(--br);line-height:1.25;margin-bottom:4px;}
+.result-sub{font-size:var(--fs-sm);color:var(--tl);}
+
+.rc-wrap{max-width:560px;margin:0 auto;padding:0 var(--px) 40px;}
+.rc{
+  background:var(--warm);border-radius:20px;padding:22px;margin-bottom:12px;
+  box-shadow:0 2px 6px var(--sh),0 8px 24px var(--sh);
+  border:1px solid rgba(176,120,72,.13);
+  animation:cardIn .45s cubic-bezier(.34,1.56,.64,1) both;
+}
+.rc:nth-child(2){animation-delay:.07s;}
+.rc:nth-child(3){animation-delay:.14s;}
+.rc:nth-child(4){animation-delay:.21s;}
+.rc:nth-child(5){animation-delay:.28s;}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97);}to{opacity:1;transform:none;}}
+.rc-label{font-size:var(--fs-xs);font-weight:700;letter-spacing:1.5px;color:var(--p3);text-transform:uppercase;margin-bottom:12px;}
+
+.char-img-wrap{
+  position:relative;width:200px;height:200px;margin:0 auto 16px;
+  border-radius:24px;overflow:hidden;
+  background:linear-gradient(135deg,#FFF0F0,#FFFEF0);
+  border:3px solid rgba(255,107,107,.22);
+  box-shadow:0 8px 32px rgba(255,107,107,.15);
+}
+.char-img-wrap img{width:100%;height:100%;object-fit:contain;padding:8px;}
+.char-name{font-family:'Noto Serif KR',serif;font-size:1.4rem;font-weight:900;color:var(--p3);text-align:center;margin-bottom:4px;}
+.char-type-badge{
+  display:inline-block;background:linear-gradient(135deg,var(--p),var(--y2));
+  color:#fff;font-size:12px;font-weight:700;padding:4px 14px;border-radius:100px;margin-bottom:8px;
+}
+.mbti-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;font-size:13px;font-weight:900;
+  padding:5px 16px;border-radius:100px;
+  box-shadow:0 3px 12px rgba(102,126,234,.35);letter-spacing:1px;
+}
+
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;background:#FFF0F0;border:1px solid rgba(255,107,107,.22);border-radius:100px;font-size:var(--fs-sm);color:var(--p3);font-weight:600;}
+.ana-p{font-size:var(--fs-sm);color:var(--td);line-height:1.85;}
+.tip-box{background:linear-gradient(135deg,#FFFBF0,#FFF6E8);border:1px solid rgba(245,197,24,.45);border-radius:12px;padding:13px 15px;font-size:var(--fs-sm);color:var(--br2);line-height:1.7;margin-top:9px;}
+.divider{height:1px;background:linear-gradient(to right,transparent,rgba(176,120,72,.2),transparent);margin:16px 0;}
+
+.trait-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.trait-item{
+  background:linear-gradient(135deg,#FFF5F5,#FFFAF0);
+  border:1.5px solid rgba(255,107,107,.18);border-radius:12px;
+  padding:10px 12px;text-align:center;
+}
+.trait-icon{font-size:1.4rem;display:block;margin-bottom:4px;}
+.trait-name{font-size:12px;font-weight:700;color:var(--br2);}
+.trait-desc{font-size:11px;color:var(--tl);margin-top:2px;line-height:1.4;}
+
+.restart-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:15px;background:transparent;
+  border:2px solid rgba(176,120,72,.25);border-radius:14px;
+  color:var(--tm);font-family:'Noto Sans KR',sans-serif;
+  font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:all .18s;min-height:50px;
+}
+@media(hover:hover){.restart-btn:hover{border-color:var(--p);color:var(--p);background:#FFF0F0;}}
+.restart-btn:active{background:#FFF0F0;}
+
+#errBox{
+  display:none;position:fixed;
+  bottom:calc(80px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%);
+  z-index:40;width:calc(100% - 32px);max-width:520px;
+}
+
+/* ── 탭 UI ── */
+.result-tabs{
+  display:flex;gap:0;background:rgba(176,120,72,.10);
+  border-radius:14px;padding:4px;
+  margin:0 auto 16px;max-width:560px;
+  width:calc(100% - var(--px) * 2);
+}
+.result-tab{
+  flex:1;padding:10px 0;text-align:center;
+  font-size:var(--fs-sm);font-weight:700;color:var(--tl);
+  background:transparent;border:none;border-radius:11px;
+  cursor:pointer;transition:all .2s;
+}
+.result-tab.active{background:#fff;color:var(--p3);box-shadow:0 2px 8px var(--sh);}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+
+/* ── 4컷 만화 ── */
+.comic-wrap{max-width:560px;margin:0 auto;padding:0 var(--px) 40px;}
+.comic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+.comic-panel{
+  position:relative;background:#fff;
+  border:2.5px solid var(--br);border-radius:12px;
+  overflow:hidden;display:flex;flex-direction:column;
+}
+.comic-panel-img{
+  flex:1;min-height:130px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#FFF8F0,#FFFEF5);
+  display:flex;align-items:center;justify-content:center;
+}
+.comic-panel-img img{width:100%;height:100%;object-fit:cover;}
+.comic-num{
+  position:absolute;top:5px;left:5px;z-index:2;
+  width:20px;height:20px;background:var(--br);border-radius:50%;
+  font-size:10px;font-weight:900;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.comic-bubble{
+  position:absolute;bottom:6px;left:50%;transform:translateX(-50%);z-index:3;
+  background:#fff;border:1.5px solid var(--br);border-radius:8px;
+  font-size:9px;font-weight:700;color:var(--br);
+  padding:3px 7px;white-space:nowrap;max-width:90%;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.comic-caption{
+  padding:6px 7px;background:#FFF8F0;
+  border-top:1.5px solid rgba(61,32,8,.15);
+  font-size:10px;font-weight:700;color:var(--br);
+  line-height:1.35;text-align:center;min-height:34px;
+  display:flex;align-items:center;justify-content:center;
+}
+.panel-loading{font-size:1.6rem;animation:loadB .7s ease-in-out infinite alternate;}
+.comic-pending{
+  text-align:center;padding:36px 20px;color:var(--tl);
+  font-size:var(--fs-sm);
+}
+.comic-pending .cp-emoji{font-size:2.5rem;display:block;margin-bottom:10px;animation:heroBounce 2s ease-in-out infinite;}
+.err-inner{background:#FFF0EE;border:1px solid rgba(255,107,107,.38);border-radius:12px;padding:12px 15px;font-size:var(--fs-sm);color:var(--p3);}
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="floats"></div>
+
+  <div id="topBar"><div id="topFill"></div></div>
+
+  <div id="stepLabel" style="display:none;">
+    <button class="back-btn hidden" id="backBtn" onclick="prevStep()">← 이전</button>
+    <span id="stepText"></span>
+    <div style="width:60px"></div>
+  </div>
+
+  <div id="slides">
+
+    <div id="heroSlide">
+      <span class="hero-emoji">🍱</span>
+      <div class="hero-pill">🎨 AI 음식 캐릭터 분석</div>
+      <h1>나는 어떤<br><em>음식 캐릭터  </em>일까?</h1>
+      <p style="padding:10px">음식 성향과 나만의 썰을 분석해<br>나를 쏙 닮은 귀여운 캐릭터를 만들어드려요!</p>
+      <div class="hero-deco">
+        <div class="deco-card">🎭 성격 분석</div>
+        <div class="deco-card">🍔 음식 취향</div>
+        <div class="deco-card">🧬 MBTI 반영</div>
+        <div class="deco-card">✍️ 나만의 썰</div>
+      </div>
+      <button class="hero-start" onclick="startSteps()">캐릭터 만들러 가기 →</button>
+    </div>
+
+    <div id="stepSlides"></div>
+
+    <div id="loadSlide">
+      <span class="load-emoji">🎨</span>
+      <div class="load-title">나만의 캐릭터를 만드는 중...</div>
+      <div class="load-sub">AI가 당신만의 음식 캐릭터를 그리고 있어요</div>
+      <div class="load-steps">
+        <div class="load-step">🔍 음식 성향 분석 중</div>
+        <div class="load-step">🧬 MBTI 성향 반영 중</div>
+        <div class="load-step">✏️ 캐릭터 스케치 중</div>
+        <div class="load-step">✨ 특징 정리하는 중</div>
+      </div>
+    </div>
+
+    <div id="resultSlide">
+      <div class="result-hero-area">
+        <div class="result-pill">🎉 캐릭터 완성!</div>
+        <div class="result-h" id="rTitle"></div>
+        <div class="result-sub" id="rSub"></div>
+      </div>
+      <div class="result-tabs">
+        <button class="result-tab active" id="tab-char" onclick="switchTab('char')">🎭 캐릭터 분석</button>
+        <button class="result-tab" id="tab-comic" onclick="switchTab('comic')">🎬 4컷 만화</button>
+      </div>
+      <div class="tab-pane active" id="pane-char">
+        <div class="rc-wrap">
+          <div class="rc" id="rC1"></div>
+          <div class="rc" id="rC2"></div>
+          <div class="rc" id="rC3"></div>
+          <div class="rc" id="rC4"></div>
+          <div class="rc" id="rC5"></div>
+          <button class="restart-btn" onclick="restart()">🔄 다시 만들기</button>
+        </div>
+      </div>
+      <div class="tab-pane" id="pane-comic">
+        <div class="comic-wrap">
+          <div id="comicContent">
+            <div class="comic-pending">
+              <span class="cp-emoji">🎨</span>
+              만화를 그리는 중이에요...<br>
+              <span style="font-size:11px;margin-top:4px;display:block;">잠시만 기다려주세요!</span>
+            </div>
+          </div>
+          <button class="restart-btn" style="margin-top:16px;" onclick="restart()">🔄 다시 만들기</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="bottomNav" style="display:none;">
+    <button class="next-btn" id="nextBtn" onclick="nextStep()">다음 →</button>
+  </div>
+</div>
+
+<div id="errBox"><div class="err-inner" id="errMsg"></div></div>
+
+<script>
+const GEMINI_KEY = 'AIzaSyD0vjpK3qurPxRfoIIY5MT1VJcx9K9s-VU';
+
+['🍚','🍜','🍖','🥘','🍱','🥗','🍣','🍔','🥩','🍲','🌮','🧆','🍛','🥞','🍤','🍕','🧇','🥐'].forEach(f=>{
+  const s=document.createElement('span');
+  s.textContent=f;
+  s.style.cssText=`left:${Math.random()*100}%;animation-duration:${16+Math.random()*18}s;animation-delay:${Math.random()*16}s;`;
+  document.getElementById('floats').appendChild(s);
+});
+
+const STEPS = [
+  {
+    id:'s_basic', badge:'STEP 01 · 4', icon:'🙋',
+    title:'먼저 <em>나에 대해</em><br>알려주세요',
+    hint:'해당하는 항목을 선택해주세요',
+    fields:[
+      {type:'single-chip', id:'gender', label:'성별', opts:[
+        {v:'남성',l:'👨 남성'},{v:'여성',l:'👩 여성'},{v:'기타',l:'🧑 기타'}
+      ]},
+      {type:'single-chip', id:'age', label:'연령대', opts:[
+        {v:'10대',l:'10대'},{v:'20대 초반',l:'20대 초반'},{v:'20대 후반',l:'20대 후반'},
+        {v:'30대',l:'30대'},{v:'40대+',l:'40대+'}
+      ]},
+      {type:'single-chip', id:'vibe', label:'나의 분위기', opts:[
+        {v:'밝고 에너지 넘침',l:'☀️ 밝고 에너지 넘침'},
+        {v:'차분하고 조용함',l:'🌙 차분하고 조용함'},
+        {v:'유머 가득',l:'😄 유머 가득'},
+        {v:'진지하고 꼼꼼함',l:'🤓 진지하고 꼼꼼함'},
+        {v:'자유롭고 즉흥적',l:'🎲 자유롭고 즉흥적'}
+      ]},
+      {type:'mbti', id:'myMbti', label:'나의 MBTI', hint:'각 쌍에서 하나씩 선택해주세요 (선택 사항)', resultId:'myMbtiRes',
+        pairs:[
+          ['EI','E — 외향형','I — 내향형'],
+          ['SN','S — 감각형','N — 직관형'],
+          ['TF','T — 사고형','F — 감정형'],
+          ['JP','J — 판단형','P — 인식형']
+        ]
+      }
+    ]
+  },
+  {
+    id:'s_food_pref', badge:'STEP 02 · 4', icon:'🍽️',
+    title:'나의 <em>음식 취향</em>은?',
+    hint:'여러 개 선택 가능해요!',
+    fields:[
+      {type:'multi-chip', id:'favoriteFood', label:'좋아하는 음식 유형 (여러 개 가능)', opts:[
+        {v:'뜨끈한 국밥/찌개',l:'🍲 뜨끈한 국밥/찌개'},
+        {v:'불맛 고기구이',l:'🥩 불맛 고기구이'},
+        {v:'시원한 냉면/냉국수',l:'🍜 시원한 냉면/냉국수'},
+        {v:'든든한 백반/집밥',l:'🍱 든든한 백반/집밥'},
+        {v:'바삭바삭 튀김류',l:'🍤 바삭바삭 튀김류'},
+        {v:'달콤한 디저트',l:'🧁 달콤한 디저트'},
+        {v:'건강 샐러드',l:'🥗 건강 샐러드'},
+        {v:'화려한 플레이팅 양식',l:'🍝 화려한 플레이팅 양식'},
+        {v:'간단한 편의점 음식',l:'🏪 간단한 편의점 음식'},
+        {v:'매운 불닭류',l:'🌶️ 매운 불닭류'},
+      ]},
+      {type:'card-opts', id:'eatStyle', label:'나의 식사 스타일', opts:[
+        {v:'혼밥러',e:'🦅',l:'혼밥러',d:'혼자가 편해요. 집중해서 먹을 수 있어요'},
+        {v:'와글와글 단체파',e:'🎉',l:'와글와글 단체파',d:'사람 많을수록 더 맛있어요!'},
+        {v:'가성비 추구',e:'💰',l:'가성비 추구',d:'맛 대비 가격이 제일 중요해요'},
+        {v:'분위기도 먹는다',e:'✨',l:'분위기도 먹는다',d:'인테리어와 감성도 중요해요'},
+      ]},
+    ]
+  },
+  {
+    id:'s_habits', badge:'STEP 03 · 4', icon:'⚙️',
+    title:'나의 <em>식사 습관</em>을<br>체크해주세요',
+    hint:'해당하는 쪽을 선택해주세요',
+    fields:[
+      {type:'slider', id:'mealSpeed', label:'식사 속도', min:1, max:5, val:3,
+        leftLabel:'🐢 천천히', rightLabel:'⚡ 번개',
+        labels:['정말 천천히','여유롭게','보통','빠른 편','번개 속도']},
+      {type:'toggles', id:'habits', items:[
+        {key:'spicy',   label:'🌶️ 매운 음식',     a:'즐겨요',       b:'못 먹어요'},
+        {key:'photo',   label:'📸 음식 사진',     a:'꼭 찍어요',    b:'안 찍어요'},
+        {key:'menu',    label:'🍱 메뉴 결정',     a:'내가 정해요',  b:'따라가요'},
+        {key:'try',     label:'🌍 새 음식 도전',  a:'좋아요',       b:'싫어요'},
+        {key:'amount',  label:'🍽️ 식사량',        a:'많이 먹어요',  b:'조금 먹어요'},
+        {key:'clean',   label:'🧹 먹고 나서',     a:'깔끔히 먹어요',b:'좀 지저분해요'},
+      ]}
+    ]
+  },
+  {
+    id:'s_story', badge:'STEP 04 · 4', icon:'✍️',
+    title:'나만의 <em>음식 썰</em>을<br>풀어주세요!',
+    hint:'기억에 남는 음식 에피소드나 나의 식습관 특징을 자유롭게 써주세요',
+    fields:[
+      {type:'card-opts', id:'storyMood', label:'썰의 분위기', opts:[
+        {v:'웃긴 에피소드',e:'😂',l:'웃긴 에피소드',d:'빵 터지는 음식 사건사고'},
+        {v:'감동적인 기억',e:'🥺',l:'감동적인 기억',d:'잊지 못할 그 한 끼'},
+        {v:'독특한 식습관',e:'🤔',l:'독특한 식습관',d:'남들이 이상하다는 내 식성'},
+        {v:'먹방 도전기',e:'🏆',l:'먹방 도전기',d:'양도 도전 무한 도전'},
+      ]},
+      {type:'text-input', id:'storyFood', label:'썰의 주인공 음식 🍽️',
+       placeholder:'예: 떡볶이, 삼겹살, 라면...'},
+      {type:'textarea', id:'myStory', label:'나의 음식 썰 (자유 서술)',
+       placeholder:'예: 저는 꼭 국물이 있어야 밥을 먹을 수 있어요. 국물 없으면 불안해서... / 한 번은 떡볶이를 너무 좋아해서 일주일에 5번 먹은 적이 있어요!'},
+      {type:'textarea2', id:'specialTrait', label:'나만의 특이한 음식 특징 (선택)',
+       placeholder:'예: 음식 먹을 때 반드시 순서가 있어요 / 식사 중에 절대 물을 마시지 않아요...'},
+    ]
+  }
+];
+
+const st = {
+  gender:null, age:null, vibe:null,
+  myMbti:{EI:null, SN:null, TF:null, JP:null},
+  favoriteFood:[], eatStyle:null,
+  mealSpeed:3,
+  habits:{spicy:'즐겨요',photo:'꼭 찍어요',menu:'내가 정해요',try:'좋아요',amount:'많이 먹어요',clean:'깔끔히 먹어요'},
+  storyMood:null, myStory:'', specialTrait:'', storyFood:''
+};
+
+const TOTAL = STEPS.length;
+
+function mbtiStr(obj){
+  const vals = Object.values(obj);
+  return vals.every(Boolean) ? vals.join('') : (vals.filter(Boolean).join('') || '미선택');
+}
+function mbtiComplete(obj){ return Object.values(obj).every(Boolean); }
+
+/* ══ BUILD SLIDES ══ */
+function buildSlides(){
+  const cont = document.getElementById('stepSlides');
+  STEPS.forEach((step, si) => {
+    const slide = document.createElement('div');
+    slide.className = 'slide'; slide.id = 'slide_'+si;
+    let html = `<div class="slide-inner">
+      <div class="sec-badge">${step.badge}</div>
+      <span class="sec-icon-big">${step.icon}</span>
+      <div class="sec-title">${step.title}</div>
+      <div class="sec-hint">${step.hint}</div>`;
+    step.fields.forEach(f => { html += buildField(f); });
+    html += `</div>`;
+    slide.innerHTML = html;
+    cont.appendChild(slide);
+  });
+}
+
+function buildField(f){
+  let h = `<div class="field" id="field_${f.id}">`;
+  if(f.label) h += `<div class="field-label">${f.label}</div>`;
+
+  if(f.type === 'single-chip'){
+    h += `<div class="chip-grid" id="cg_${f.id}">`;
+    f.opts.forEach(o => { h += `<div class="chip" data-id="${f.id}" data-val="${o.v}">${o.l}</div>`; });
+    h += `</div>`;
+  }
+  else if(f.type === 'multi-chip'){
+    h += `<div class="chip-grid" id="cg_${f.id}">`;
+    f.opts.forEach(o => { h += `<div class="chip multi" data-id="${f.id}" data-val="${o.v}">${o.l}</div>`; });
+    h += `</div>`;
+  }
+  else if(f.type === 'card-opts'){
+    h += `<div class="card-options" id="co_${f.id}">`;
+    f.opts.forEach(o => {
+      h += `<div class="card-opt" data-id="${f.id}" data-val="${o.v}">
+        <span class="co-emoji">${o.e}</span>
+        <div class="co-label">${o.l}</div>
+        <div class="co-desc">${o.d}</div>
+      </div>`;
+    });
+    h += `</div>`;
+  }
+  else if(f.type === 'slider'){
+    h += `<div class="range-labels"><span>${f.leftLabel}</span><span>${f.rightLabel}</span></div>
+    <div class="range-row">
+      <input type="range" id="r_${f.id}" min="${f.min}" max="${f.max}" value="${f.val}"
+        style="--pct:50%"
+        oninput="onSlider(this,'rv_${f.id}',${JSON.stringify(f.labels).replace(/"/g,"'")})"/>
+      <div class="range-val" id="rv_${f.id}">${f.labels[f.val-1]}</div>
+    </div>`;
+  }
+  else if(f.type === 'toggles'){
+    h += `<div class="toggle-rows" id="tg_${f.id}">`;
+    f.items.forEach(it => {
+      h += `<div class="toggle-row">
+        <span class="toggle-lbl">${it.label}</span>
+        <div class="toggle-sw">
+          <button class="on" data-tgkey="${it.key}" data-tgv="${it.a}">${it.a}</button>
+          <button data-tgkey="${it.key}" data-tgv="${it.b}">${it.b}</button>
+        </div>
+      </div>`;
+    });
+    h += `</div>`;
+  }
+  else if(f.type === 'mbti'){
+    h += `<div style="font-size:11px;color:var(--tl);margin-bottom:12px;">${f.hint}</div>`;
+    h += `<div id="mb_${f.id}">`;
+    f.pairs.forEach(([g, la, lb]) => {
+      h += `<div class="mbti-pair">
+        <div class="mbti-btn" data-mbid="${f.id}" data-g="${g}" data-v="${la[0]}">${la}</div>
+        <div class="mbti-btn" data-mbid="${f.id}" data-g="${g}" data-v="${lb[0]}">${lb}</div>
+      </div>`;
+    });
+    h += `</div>
+    <div class="mbti-result" id="${f.resultId}">
+      <span style="color:var(--tl);font-size:.82rem;font-weight:400;">선택하면 여기에 표시됩니다</span>
+    </div>
+    <div class="mbti-skip-hint">선택하지 않아도 계속 진행할 수 있어요</div>`;
+  }
+  else if(f.type === 'textarea'){
+    h += `<textarea class="free-input" id="ta_${f.id}" rows="4" placeholder="${f.placeholder}"
+      oninput="st.myStory=this.value.slice(0,300);document.getElementById('cc_${f.id}').textContent=Math.min(this.value.length,300)"></textarea>
+      <div class="char-count"><span id="cc_${f.id}">0</span>/300자</div>`;
+  }
+  else if(f.type === 'textarea2'){
+    h += `<textarea class="free-input" id="ta_${f.id}" rows="3" placeholder="${f.placeholder}"
+      oninput="st.specialTrait=this.value.slice(0,200);document.getElementById('cc_${f.id}').textContent=Math.min(this.value.length,200)"></textarea>
+      <div class="char-count"><span id="cc_${f.id}">0</span>/200자</div>`;
+  }
+  else if(f.type === 'text-input'){
+    h += `<input type="text" class="free-input" id="ti_${f.id}" placeholder="${f.placeholder}"
+      style="height:auto;padding:13px 14px;resize:none;"
+      oninput="st.storyFood=this.value.slice(0,30)" />`;
+  }
+
+  h += `</div>`;
+  return h;
+}
+
+function attachEvents(){
+  document.querySelectorAll('.chip:not(.multi)').forEach(c => {
+    c.addEventListener('click', () => {
+      const id = c.dataset.id;
+      document.querySelectorAll(`.chip:not(.multi)[data-id="${id}"]`).forEach(x => x.classList.remove('sel'));
+      c.classList.add('sel');
+      st[id] = c.dataset.val;
+    });
+  });
+  document.querySelectorAll('.chip.multi').forEach(c => {
+    c.addEventListener('click', () => {
+      c.classList.toggle('sel');
+      const id = c.dataset.id;
+      st[id] = [...document.querySelectorAll(`.chip.multi[data-id="${id}"].sel`)].map(x => x.dataset.val);
+    });
+  });
+  document.querySelectorAll('.card-opt').forEach(c => {
+    c.addEventListener('click', () => {
+      const id = c.dataset.id;
+      document.querySelectorAll(`.card-opt[data-id="${id}"]`).forEach(x => x.classList.remove('sel'));
+      c.classList.add('sel');
+      st[id] = c.dataset.val;
+    });
+  });
+  document.querySelectorAll('.toggle-sw button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.parentElement.querySelectorAll('button').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      st.habits[btn.dataset.tgkey] = btn.dataset.tgv;
+    });
+  });
+  document.querySelectorAll('.mbti-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mbid = btn.dataset.mbid, g = btn.dataset.g, v = btn.dataset.v;
+      document.querySelectorAll(`.mbti-btn[data-mbid="${mbid}"][data-g="${g}"]`).forEach(x => x.classList.remove('sel'));
+      btn.classList.add('sel');
+      st.myMbti[g] = v;
+      const step = STEPS.find(s => s.fields.some(f => f.id === mbid));
+      const fld = step.fields.find(f => f.id === mbid);
+      const vals = fld.pairs.map(([pg]) => st.myMbti[pg]);
+      const el = document.getElementById(fld.resultId);
+      if(vals.every(Boolean)){
+        el.innerHTML = `<span style="font-size:1.2rem">🎯</span><span style="font-size:1.2rem;font-weight:900;color:var(--p);">${vals.join('')}</span><span style="font-size:.8rem;color:var(--tl);">선택 완료!</span>`;
+      } else {
+        el.innerHTML = `<span style="color:var(--tl);font-size:.82rem;font-weight:400;">${vals.filter(Boolean).length}/4 선택됨</span>`;
+      }
+    });
+  });
+}
+
+function onSlider(el, valId, labels){
+  const v = parseInt(el.value), pct = ((v-el.min)/(el.max-el.min))*100;
+  el.style.setProperty('--pct', pct+'%');
+  document.getElementById(valId).textContent = labels[v-1];
+  st.mealSpeed = v;
+}
+
+let curStep = -1;
+
+function startSteps(){
+  const hero = document.getElementById('heroSlide');
+  hero.style.opacity='0'; hero.style.transform='translateX(-60px)'; hero.style.pointerEvents='none';
+  setTimeout(() => hero.style.display='none', 400);
+  document.getElementById('stepLabel').style.display='flex';
+  document.getElementById('bottomNav').style.display='block';
+  curStep = 0; showStep(0, true);
+}
+
+function showStep(idx, forward=true){
+  const incoming = document.getElementById('slide_'+idx);
+  if(!incoming) return;
+  incoming.style.transition = 'none';
+  incoming.style.opacity = '0';
+  incoming.style.transform = forward ? 'translateX(60px)' : 'translateX(-60px)';
+  incoming.style.pointerEvents = 'none';
+  incoming.getBoundingClientRect();
+  incoming.style.transition = '';
+  incoming.style.opacity = '1';
+  incoming.style.transform = 'translateX(0)';
+  incoming.style.pointerEvents = 'all';
+  incoming.scrollTop = 0;
+  document.getElementById('topFill').style.width = ((idx+1)/TOTAL*100)+'%';
+  document.getElementById('stepText').textContent = `${idx+1} / ${TOTAL}`;
+  const bb = document.getElementById('backBtn');
+  idx > 0 ? bb.classList.remove('hidden') : bb.classList.add('hidden');
+  const nb = document.getElementById('nextBtn');
+  nb.textContent = idx === TOTAL-1 ? '🎨 캐릭터 만들기!' : '다음 →';
+  nb.disabled = false;
+  curStep = idx;
+}
+
+function nextStep(){
+  if(curStep < TOTAL-1){
+    const cur = document.getElementById('slide_'+curStep);
+    cur.style.opacity='0'; cur.style.transform='translateX(-60px)'; cur.style.pointerEvents='none';
+    showStep(curStep+1, true);
+  } else {
+    submitForm();
+  }
+}
+
+function prevStep(){
+  if(curStep <= 0) return;
+  const cur = document.getElementById('slide_'+curStep);
+  cur.style.opacity='0'; cur.style.transform='translateX(60px)'; cur.style.pointerEvents='none';
+  showStep(curStep-1, false);
+}
+
+/* ══ PROMPTS ══ */
+function buildGeminiPrompt(data){
+  const { gender, age, vibe, mbtiText, favoriteFood, eatStyle, speedText,
+          habits, storyMood, myStory, specialTrait, storyFood } = data;
+
+  return `You are a creative food character designer. Analyze the user profile below and return a JSON object describing their food character. Output valid JSON only — no markdown, no explanation.
+
+## User Profile
+- Gender: ${gender}
+- Age group: ${age}
+- Personality vibe: ${vibe}
+- MBTI: ${mbtiText}
+- Favorite foods: ${favoriteFood}
+- Eating style: ${eatStyle}
+- Eating speed: ${speedText}
+- Habits — spicy: ${habits.spicy}, photo: ${habits.photo}, menu: ${habits.menu}, new food: ${habits.try}, portion: ${habits.amount}, tidiness: ${habits.clean}
+- Story mood: ${storyMood}
+- Story main food: ${storyFood}
+- Food story: ${myStory}
+- Special trait: ${specialTrait}
+
+## Instructions
+- The character food MUST be: ${storyFood !== "없음" ? storyFood + " (use this food exactly, do not change)" : "choose ONE real Korean food that best represents this person"}
+- If MBTI is provided, reflect its traits in the character personality and story.
+
+## Output JSON schema
+{
+  "char_food": "음식 이름 (한국어)",
+  "char_food_en": "영어 음식 이름 (예: tteokbokki, kimchi jjigae, bibimbap)",
+  "char_food_visual": "음식의 시각적 특징 상세 묘사 (예: red spicy cylindrical rice cakes in bright red sauce, orange-red colored, glossy and chewy texture)",
+  "char_name": "캐릭터 이름 (예: 뚝딱이)",
+  "char_type": "한 줄 유형 설명 (예: 🔥 매운맛 에너지 덩어리)",
+  "char_emoji": "대표 이모지 2-3개",
+  "char_subtitle": "캐릭터 부제 한 줄",
+  "mbti_analysis": "MBTI 기반 식사 성향 1-2문장. MBTI 미입력 시 성향 기반 분석으로 대체",
+  "traits": [
+    {"icon":"🔥","name":"특성명","desc":"한 줄 설명"},
+    {"icon":"😄","name":"특성명","desc":"한 줄 설명"},
+    {"icon":"🍴","name":"특성명","desc":"한 줄 설명"},
+    {"icon":"⚡","name":"특성명","desc":"한 줄 설명"}
+  ],
+  "food_dna": ["특징1","특징2","특징3","특징4","특징5"],
+  "story_analysis": "식사 세계관 분석 3-4문장",
+  "char_story": "캐릭터 스토리 2-3문장 (재미있게)",
+  "perfect_moment": "캐릭터가 가장 빛나는 순간 2문장",
+  "tip": "어울리는 음식/상황 한 줄",
+  "fun_fact": "재미있는 캐릭터 설정 한 줄"
+}`;
+}
+
+/* ══ 캐릭터 몸통 묘사 생성 ══
+ * 음식의 실제 생김새를 몸통에 최대한 반영한 kawaii 캐릭터 프롬프트
+ */
+function getCharDescription(charFoodEn, charFoodVisual) {
+  const visualNote = charFoodVisual
+    ? 'The character body must visually look exactly like ' + charFoodEn + ': ' + charFoodVisual + '. '
+    : 'The character body must visually look exactly like ' + charFoodEn + '. ';
+
+  return (
+    'A kawaii 2D illustrated food character whose entire body IS the food itself. ' +
+    visualNote +
+    'Design rules: ' +
+    '(1) BODY — a single large, chubby, cleanly outlined shape that clearly represents ' + charFoodEn + ' with accurate colors, textures and details (e.g., sesame seeds on rice, red sauce on tteokbokki, charred marks on grilled meat, soup surface on jjigae). The body shape must be instantly recognizable as that specific food. ' +
+    '(2) FACE — drawn directly on the body surface: two tiny solid black circle eyes and one small curved black smile line. Minimalist. No nose. ' +
+    '(3) LIMBS — exactly four thin stick lines in black: two short arms angling outward from the sides, two legs going straight down with small L-shaped feet pointing outward. Same style as the viral Korean cabbage meme character. No hands, no thick limbs. ' +
+    '(4) STYLE — clean flat-color 2D vector illustration, bold black outlines, soft cell shading, white background, centered, one character only, no text. ' +
+    'The food identity must be unmistakable at a glance.'
+  );
+}
+
+function buildImagePrompt(charFoodEn, charFoodVisual, storyMood) {
+  const moodMap = {
+    '웃긴 에피소드':  'eyes squeezed shut laughing, very wide curved smile',
+    '감동적인 기억':  'soft gentle smile, slightly sparkling dot eyes',
+    '독특한 식습관': 'one eyebrow-line raised higher, quirky asymmetric smirk',
+    '먹방 도전기':   'wide open round eyes, determined straight mouth line',
+    '미선택':        'simple curved smile, two small dot eyes'
+  };
+  const mood = moodMap[storyMood] || 'simple curved smile, two small dot eyes';
+
+  return (
+    getCharDescription(charFoodEn, charFoodVisual) +
+    ' Expression: ' + mood + '.'
+  );
+}
+
+function buildComicPanelPrompt(charFoodEn, charFoodVisual, scene) {
+  return (
+    'Comic panel illustration. ' +
+    'Main character: ' + getCharDescription(charFoodEn, charFoodVisual) +
+    ' IMPORTANT: keep the exact same food body design throughout all panels — same colors, same food shape, same stick limbs. ' +
+    'Scene: ' + scene + ' ' +
+    'Style: clean 2D kawaii illustration, white background, no speech bubbles or text inside the image itself.'
+  );
+}
+
+/* ══ 4컷 만화 스크립트 생성 프롬프트 (누락되어 있던 함수 — 추가) ══ */
+function buildComicScriptPrompt(analysis, data) {
+  return `You are a Korean webtoon writer. Based on the food character and user story below, create a 4-panel comic script.
+Output valid JSON only — no markdown, no explanation.
+
+## Character
+- Name: ${analysis.char_name}
+- Food: ${analysis.char_food} (${analysis.char_food_en})
+- Type: ${analysis.char_type}
+- Story: ${analysis.char_story}
+
+## User Info
+- Story mood: ${data.storyMood}
+- Story food: ${data.storyFood}
+- User story: ${data.myStory || '없음'}
+- Special trait: ${data.specialTrait || '없음'}
+
+## Instructions
+- Create exactly 4 panels that tell a short funny/cute story about this character
+- Each panel should have: a short scene description (for image generation), a speech bubble line (under 15 Korean characters), and a caption
+- The story arc: Panel 1 = setup/introduction, Panel 2 = conflict/action, Panel 3 = climax/reaction, Panel 4 = resolution/punchline
+- Keep it fun, relatable, and true to the character's personality
+- scene descriptions must be in English (for image generation), captions and bubbles in Korean
+
+## Output JSON
+{
+  "panels": [
+    {"scene": "English scene description for image generation (under 30 words)", "bubble": "말풍선 대사 (15자 이내)", "caption": "캡션 설명 (20자 이내)"},
+    {"scene": "English scene description", "bubble": "말풍선 대사", "caption": "캡션"},
+    {"scene": "English scene description", "bubble": "말풍선 대사", "caption": "캡션"},
+    {"scene": "English scene description", "bubble": "말풍선 대사", "caption": "캡션"}
+  ]
+}`;
+}
+
+/* ══ Gemini 이미지 생성 ══ */
+async function generateImageWithGemini(prompt) {
+  const response = await fetch(
+    'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=' + GEMINI_KEY,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }] }],
+        generationConfig: { responseModalities: ['TEXT', 'IMAGE'] }
+      })
+    }
+  );
+  if (!response.ok) {
+    const errText = await response.text();
+    throw new Error('Gemini 이미지 생성 오류 (' + response.status + '): ' + errText.slice(0, 300));
+  }
+  const result = await response.json();
+  const parts = result?.candidates?.[0]?.content?.parts || [];
+  const imgPart = parts.find(p => p.inlineData);
+  if (!imgPart) throw new Error('Gemini에서 이미지를 받지 못했어요: ' + JSON.stringify(result).slice(0, 200));
+  return 'data:' + imgPart.inlineData.mimeType + ';base64,' + imgPart.inlineData.data;
+}
+
+/* ══ SUBMIT ══ */
+async function submitForm() {
+  document.getElementById('bottomNav').style.display = 'none';
+  document.getElementById('stepLabel').style.display = 'none';
+  document.getElementById('topBar').style.display = 'none';
+  document.getElementById('loadSlide').style.display = 'flex';
+  document.getElementById('errBox').style.display = 'none';
+
+  const spLabels = ['정말 천천히', '여유롭게', '보통 속도', '빠른 편', '번개 속도'];
+  const mbtiText = mbtiComplete(st.myMbti) ? mbtiStr(st.myMbti) : '미입력';
+
+  const data = {
+    gender:       st.gender       || '미선택',
+    age:          st.age          || '미선택',
+    vibe:         st.vibe         || '미선택',
+    mbtiText,
+    favoriteFood: st.favoriteFood.join(', ') || '미선택',
+    eatStyle:     st.eatStyle     || '미선택',
+    speedText:    spLabels[st.mealSpeed - 1],
+    habits:       st.habits,
+    storyMood:    st.storyMood    || '미선택',
+    myStory:      st.myStory      || '없음',
+    specialTrait: st.specialTrait || '없음',
+    storyFood:    st.storyFood    || '없음',
+  };
+
+  try {
+    /* Step 1: Gemini 2.5 Flash → 캐릭터 분석 JSON */
+    const res1 = await fetch(
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + GEMINI_KEY,
+      {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: buildGeminiPrompt(data) }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      }
+    );
+    if (!res1.ok) { const e = await res1.json(); throw new Error(e.error?.message || 'Gemini API 오류'); }
+    const d1 = await res1.json();
+    const raw = d1.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+    const analysis = JSON.parse(raw);
+
+    /* Step 2: Gemini 이미지 생성 — char_food_visual 활용 */
+    let imageUrl = null;
+    try {
+      imageUrl = await generateImageWithGemini(
+        buildImagePrompt(analysis.char_food_en, analysis.char_food_visual || '', data.storyMood)
+      );
+    } catch (imgErr) {
+      console.warn('이미지 생성 실패, 이모지로 대체:', imgErr.message);
+    }
+
+    showResult(analysis, imageUrl, mbtiText, data);
+
+  } catch (e) {
+    document.getElementById('loadSlide').style.display = 'none';
+    document.getElementById('bottomNav').style.display = 'block';
+    document.getElementById('stepLabel').style.display = 'flex';
+    document.getElementById('topBar').style.display = 'block';
+    document.getElementById('errBox').style.display = 'block';
+    document.getElementById('errMsg').textContent = '❌ ' + e.message;
+  }
+}
+
+/* ══ 4컷 만화 생성 ══ */
+async function generateComic(analysis, data) {
+  var comicContent = document.getElementById('comicContent');
+
+  // Step A: 스크립트 생성
+  var res = await fetch(
+    'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + GEMINI_KEY,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: buildComicScriptPrompt(analysis, data) }] }],
+        generationConfig: { responseMimeType: 'application/json' }
+      })
+    }
+  );
+  if (!res.ok) throw new Error('스크립트 생성 실패');
+  var d = await res.json();
+  var raw = d.candidates[0].content.parts[0].text.replace(/```json|```/g, '').trim();
+  var script = JSON.parse(raw);
+
+  // Step B: 로딩 패널 표시
+  var gridHtml = '<div class="comic-grid">';
+  for (var i = 0; i < 4; i++) {
+    gridHtml += '<div class="comic-panel" id="cp' + i + '">' +
+      '<div class="comic-panel-img"><span class="comic-num">' + (i + 1) + '</span><span class="panel-loading">🍳</span></div>' +
+      '<div class="comic-caption">' + script.panels[i].caption + '</div>' +
+      '</div>';
+  }
+  gridHtml += '</div>';
+  comicContent.innerHTML = gridHtml;
+
+  // Step C: 이미지 병렬 생성
+  await Promise.allSettled(script.panels.map(async function(p, i) {
+    try {
+      var imgUrl = await generateImageWithGemini(
+        buildComicPanelPrompt(analysis.char_food_en, analysis.char_food_visual || '', p.scene)
+      );
+      var panelImg = document.querySelector('#cp' + i + ' .comic-panel-img');
+      var inner = '<span class="comic-num">' + (i + 1) + '</span>';
+      inner += '<img src="' + imgUrl + '" alt="panel' + (i + 1) + '" />';
+      if (p.bubble) inner += '<div class="comic-bubble">' + p.bubble + '</div>';
+      panelImg.innerHTML = inner;
+    } catch (e) {
+      var panelImg = document.querySelector('#cp' + i + ' .comic-panel-img');
+      panelImg.innerHTML = '<span class="comic-num">' + (i + 1) + '</span><span style="font-size:2rem;">🍱</span>';
+    }
+  }));
+
+  document.getElementById('tab-comic').textContent = '🎬 4컷 만화 ✓';
+}
+
+/* ══ RESULT ══ */
+function showResult(r, imageUrl, mbtiText, data) {
+  document.getElementById('loadSlide').style.display = 'none';
+  document.getElementById('resultSlide').style.display = 'block';
+
+  document.getElementById('rTitle').textContent = `당신은 "${r.char_name}"!`;
+  document.getElementById('rSub').textContent = r.char_subtitle;
+
+  const imgHtml = imageUrl
+    ? `<div class="char-img-wrap"><img src="${imageUrl}" alt="${r.char_name}" crossorigin="anonymous" /></div>`
+    : `<div class="char-img-wrap" style="display:flex;align-items:center;justify-content:center;"><span style="font-size:4rem;">${r.char_emoji}</span></div>`;
+
+  const mbtiBadge = (mbtiText !== '미입력')
+    ? `<div style="display:flex;justify-content:center;margin-bottom:10px;"><span class="mbti-badge">🧬 ${mbtiText}</span></div>`
+    : '';
+
+  document.getElementById('rC1').innerHTML = `
+    <div style="text-align:center;">
+      ${imgHtml}
+      <div class="char-name">${r.char_name}</div>
+      ${mbtiBadge}
+      <div style="display:flex;justify-content:center;margin-bottom:10px;">
+        <span class="char-type-badge">${r.char_type}</span>
+      </div>
+      <div style="font-size:var(--fs-sm);color:var(--tl);">${r.char_subtitle}</div>
+    </div>`;
+
+  const mbtiSection = (mbtiText !== '미입력')
+    ? `<div class="divider"></div>
+       <div class="rc-label">🧬 MBTI (${mbtiText}) 식사 성향</div>
+       <p class="ana-p">${r.mbti_analysis}</p>`
+    : '';
+
+  document.getElementById('rC2').innerHTML = `
+    <div class="rc-label">📖 이 캐릭터의 스토리</div>
+    <p class="ana-p">${r.char_story}</p>
+    <div class="divider"></div>
+    <div class="rc-label">✨ 가장 빛나는 순간</div>
+    <p class="ana-p">${r.perfect_moment}</p>
+    ${mbtiSection}`;
+
+  document.getElementById('rC3').innerHTML = `
+    <div class="rc-label">🎭 캐릭터 특성</div>
+    <div class="trait-grid">
+      ${r.traits.map(t => `<div class="trait-item">
+        <span class="trait-icon">${t.icon}</span>
+        <div class="trait-name">${t.name}</div>
+        <div class="trait-desc">${t.desc}</div>
+      </div>`).join('')}
+    </div>
+    <div class="divider"></div>
+    <div class="rc-label">🧬 나의 음식 DNA</div>
+    <div class="tag-row">${r.food_dna.map(f => `<span class="tag">🍴 ${f}</span>`).join('')}</div>`;
+
+  document.getElementById('rC4').innerHTML = `
+    <div class="rc-label">🔍 식사 세계관 분석</div>
+    <p class="ana-p">${r.story_analysis}</p>`;
+
+  // 4컷 만화 백그라운드 생성
+  generateComic(r, data).catch(function(e) {
+    console.warn('4컷 만화 실패:', e);
+    document.getElementById('comicContent').innerHTML = '<div class="comic-pending"><span class="cp-emoji">😢</span>만화 생성에 실패했어요</div>';
+  });
+
+  document.getElementById('rC5').innerHTML = `
+    <div class="rc-label">💡 꿀정보</div>
+    <div class="tip-box">✅ <b>어울리는 음식/상황:</b> ${r.tip}</div>
+    <div class="tip-box" style="background:linear-gradient(135deg,#F0F8FF,#E8F4FD);border-color:rgba(77,150,255,.3);margin-top:9px;">🎲 <b>재미있는 설정:</b> ${r.fun_fact}</div>`;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.result-tab').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.remove('active'); });
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.getElementById('pane-' + tab).classList.add('active');
+  document.getElementById('resultSlide').scrollTop = 0;
+}
+
+function restart() { location.reload(); }
+
+buildSlides();
+attachEvents();
+</script>
+</body>
+</html>

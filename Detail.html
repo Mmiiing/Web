@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>팝업 상세 - 소소팝업</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--헤더-->
+  <div id="header-container" style="margin-bottom: 56px;"></div>
+
+  <div style="padding: 5vw">
+  <!-- Main Content -->
+  <div class="section" style="display:flex; flex-direction: column; gap: 40px; max-width: 1520px; padding: 0;">
+    <!-- Hero Image -->
+    <div style="width: 100%; 
+            position: relative;
+            aspect-ratio: 16 / 9; /* 원하는 비율 설정 */
+            overflow: hidden;
+            ">
+      <img src="images/poster12.jpg" alt="팝업 이미지" style="width: 100%;           /* div 너비에 맞춤 */
+        height: 100%;          /* div 높이에 맞춤 */
+        object-fit: cover;     /* 사진이 찌그러지지 않게 비율 유지하며 채움 */
+        display: block;">
+    </div>
+
+    <div id="more-images" class="hidden-images" style="display: none; width: 100%;">
+      <div class="responsive-box">
+        <img src="images/poster2.jpg" alt="이미지 2">
+      </div>
+      <div class="responsive-box">
+        <img src="images/poster3.jpg" alt="이미지 3">
+      </div>
+    </div>
+
+    <!-- 사진이 1개인 경우 주석으로 가리기-->
+      <button class="detailBtn" id="galleryBtn"><span style="font-weight: 700">▽ 사진 더보기</span></button>
+
+    <div style="margin-top: 2vh;">
+    <!-- Title -->
+      <h1 class="detail-title">명수는 12살</h1><br>
+
+      <!-- Meta Information -->
+      <div class="detail-meta">
+        <div class="detail-meta-item">2026.05.24~2026.06.15</div><br>
+        <div class="detail-meta-item" style="margin-top: -18px;">
+          <span>서울 마포구 홍대 와우산로 25-5 
+          <button id="toggleMapBtn" class="detailBtn" style="
+            font-size: 9px;
+            padding: 4px 8px;
+            margin-left: 0;
+            transform: translateY(-3px);
+            ">▽ 지도 보기</button></span></div>
+        <br>
+      </div>
+      <!-- Tags -->
+      <div class="detail-tags">
+        <span class="tag">오픈 D-5</span>
+        <span class="tag filled">유쾌한</span>
+      </div>
+      <div id="map-container" style="display: none; margin-top: 20px;">
+        <div id="map" style="width:100%; height:400px; border: 1px solid #ccc;"></div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="section" style="padding: 5vw; padding-left: 0; max-width: 1520px;">
+    <!-- Detail Content -->
+    <div class="detail-content" >
+
+      <!-- Info Sections -->
+      <div class="detail-info-section">
+        <!-- 운영시간 -->
+        <div class="info-block">
+          <h3>운영시간</h3>
+          <ul>
+            <li>월 : 10:30 - 20:00</li>
+            <li>화 : 10:30 - 20:00</li>
+            <li>수 : 10:30 - 20:00</li>
+            <li>목 : 10:30 - 20:00</li>
+            <li>금 : 10:30 - 20:00</li>
+            <li>토 : 10:30 - 20:00</li>
+            <li>일 : 10:30 - 20:00</li>
+          </ul>
+        </div>
+
+        <!-- 입장료 -->
+        <div class="info-block">
+          <h3>입장료</h3>
+          <p>무료(일부 관람 유료)</p>
+        </div>
+
+        <!-- 팝업스토어 소개 -->
+        <div class="info-block">
+          <h3>팝업스토어 소개</h3>
+          <p>
+            🍼 Chiikawa Baby POP-UP STORE 🍼<br>
+            아장아장…🧸 치이카와 베이비가 더현대 서울에 찾아옵니다!<br>
+            더현대 서울 5F 에픽서울<br>
+            2026.2.4.(WED) ~ 2.19(THU)<br>
+            2월, 치이카와 베이비랑 더현대 서울에서 만나요
+          </p>
+        </div>
+
+        <!-- 관련 콘텐츠 -->
+        <div class="info-block">
+          <h3>썰푸드가 더 궁금하다면?</h3>
+          <div class="content-link-box" onclick="location.href='Game.html'" style="background-image: linear-gradient(
+      rgba(0, 0, 0, 0.6), 
+      rgba(0, 0, 0, 0.6)
+    ), 
+    url('images/ssul_game.jpg'); background-size: cover; background-position: center;">
+            <span class="content-link-text">
+              <span style="width:120px; text-align: center;">게임<br>바로가기</span>
+              <svg width="5" height="10" viewBox="0 0 12 18" fill="none">
+                <path d="M2 2L10 9L2 16" stroke="white" stroke-width="2"/>
+              </svg>
+            </span>
+          </div><br>
+          <h3>출처</h3>
+          <p>
+            (주)Goggoo, 청강문화, 사진제공: (주)Goggoo, 청강문화, 무한도전 공식 홈페이지
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+  
+  <!--푸터-->
+  <div style="margin-top:56px;" id="footer-container"></div> 
+
+  <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=db53bff428b8774aa9af0cfff1dae53e"></script>
+  <script>
+        var mapContainer = document.getElementById('map'), // 지도를 표시할 div 
+            mapOption = { 
+                center: new kakao.maps.LatLng(37.566826, 126.9786567), // 지도의 중심좌표 (서울시청 기준)
+                level: 3 // 지도의 확대 레벨 (숫자가 작을수록 확대됨)
+            };
+
+        // 3. 지도 생성
+        var map = new kakao.maps.Map(mapContainer, mapOption); 
+
+        // 4. 마커 표시하기 (원하는 위치에 핀 꽂기)
+        var markerPosition  = new kakao.maps.LatLng(37.566826, 126.9786567); 
+        var marker = new kakao.maps.Marker({
+            position: markerPosition
+        });
+        marker.setMap(map);
+  </script>
+  <script>
+    var btn = document.getElementById('toggleMapBtn');
+    var container = document.getElementById('map-container');
+    var isMapVisible = false;
+    const galleryBtn = document.getElementById('galleryBtn');
+    const moreImages = document.getElementById('more-images');
+    let isExpanded = false;
+
+    galleryBtn.onclick = function() {
+      if (!isExpanded) {
+          // 펼치기
+          moreImages.style.display = 'block';
+          galleryBtn.innerText = '△ 사진 접기';
+          isExpanded = true;
+      } else {
+          // 접기
+          moreImages.style.display = 'none';
+          galleryBtn.innerText = '▽ 사진 더보기';
+          
+          // 접었을 때 화면이 맨 밑에 남지 않도록 상단으로 스크롤 이동 (선택사항)
+          window.scrollTo({ top: galleryBtn.offsetTop - 500, behavior: 'smooth' });
+          
+          isExpanded = false;
+      }
+    };
+
+    btn.onclick = function() {
+      if (!isMapVisible) {
+          // 1. 지도 컨테이너를 보여줌
+          container.style.display = 'block';
+          btn.innerText = '△ 지도 접기';
+          
+          // 2. 중요! 지도가 숨겨져 있다가 나타날 때 크기를 재계산해야 안 깨짐
+          map.relayout();
+          
+          // 3. (선택사항) 지도를 다시 중앙으로 맞춤
+          var moveLatLon = new kakao.maps.LatLng(37.566826, 126.9786567);
+          map.setCenter(moveLatLon);
+          
+          isMapVisible = true;
+      } else {
+          // 지도 숨기기
+          container.style.display = 'none';
+          btn.innerText = '▽ 지도 보기';
+          isMapVisible = false;
+      }
+    };
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>

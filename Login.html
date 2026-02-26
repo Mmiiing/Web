@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>소소팝업 — 로그인</title>
+  <link rel="preload" href="fonts/HSSanTokki2.0(2024).ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js"
+    integrity="sha384-TiCUE00h649CAMonG018J2ujOgDKW/kVWlChEuu4jK2vxfAAD0eZxzCKakxg55G4"
+    crossorigin="anonymous"></script>
+  <style>
+    * { box-sizing: border-box; }
+
+    .login-page {
+      /* 헤더/푸터 높이를 고려한 중앙 정렬 */
+      min-height: 80vh; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+    .login-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .login-logo { width: 64px; cursor: pointer; }
+    .login-title {
+      font-family: 'HSSanTokki', sans-serif;
+      font-size: 26px;
+      color: #1a1a1a;
+      letter-spacing: -0.5px;
+    }
+    .login-subtitle { font-size: 14px; color: #888; margin-top: -4px; }
+    .login-body { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .kakao-login-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: #FEE500;
+      color: #3C1E1E;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: -0.2px;
+    }
+    .kakao-login-btn:hover { background-color: #f5da00; transform: translateY(-1px); }
+    .kakao-login-btn:active { transform: translateY(0); }
+    .kakao-icon { width: 22px; height: 22px; }
+    .divider-container {
+      width: 100%;
+      text-align: center; /* 텍스트 중앙 정렬 */
+      margin: 12px 0;    /* 위아래 적당한 여백 */
+    }
+
+    .line {
+      width: 100%;
+      height: 1px;
+      background-color: #e8e8e8; /* 아까보다 연한 회색 */
+      margin-bottom: 16px;       /* 선과 텍스트 사이 간격 */
+    }
+
+    .divider-text {
+      font-size: 12px;
+      color: #bbb;               /* 텍스트 색상을 조금 더 연하게 */
+      letter-spacing: -0.3px;
+    }
+    .email-form { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+    .input-group { display: flex; flex-direction: column; gap: 6px; }
+    .input-group label { font-size: 13px; font-weight: 600; color: #444; }
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #fafafa;
+      outline: none;
+      transition: all 0.2s;
+      /* 중요: input이 부모를 뚫고 나가지 않게 함 */
+      display: block;
+    }
+    .input-group input:focus { border-color: #1a1a1a; background: #fff; }
+    .input-group input::placeholder { color: #bbb; }
+    .login-submit-btn {
+      width: 100%;
+      padding: 13px;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 4px;
+    }
+    .login-submit-btn:hover { background: #333; transform: translateY(-1px); }
+    .login-footer-links { display: flex; align-items: center; gap: 16px; font-size: 13px; color: #888; }
+    .login-footer-links a { color: #888; text-decoration: none; transition: color 0.2s; }
+    .login-footer-links a:hover { color: #1a1a1a; }
+    .login-footer-links .dot { width: 3px; height: 3px; background: #ccc; border-radius: 50%; }
+    .signup-highlight { font-weight: 700; color: #1a1a1a !important; }
+
+    @media (max-width: 480px) {
+      .login-title { font-size: 22px; }
+      .login-card { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="header-container" style="margin-bottom: 56px;"></div>
+
+  <section class="login-page">
+    <div class="login-card">
+      <div class="login-header">
+        <img class="login-logo" src="images/logo.svg" alt="소소팝업 로고" onclick="location.href='index.html'">
+
+        <div class="login-subtitle">나만 아는 팝업, 지금 만나보세요</div>
+      </div>
+
+      <div class="login-body">
+        <button class="kakao-login-btn" onclick="handleKakaoLogin()">
+          <svg class="kakao-icon" viewBox="0 0 24 24" fill="#3C1E1E" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C6.477 3 2 6.477 2 10.8c0 2.736 1.635 5.14 4.09 6.54l-1.04 3.84a.3.3 0 0 0 .458.327L9.6 19.1A11.26 11.26 0 0 0 12 19.4c5.523 0 10-3.477 10-7.8S17.523 3 12 3z"/>
+          </svg>
+          카카오로 시작하기
+        </button>
+        <div class="divider-container">
+          <div class="line"></div>
+          <div class="divider-text">또는 이메일로 로그인</div>
+        </div>
+
+        <form class="email-form" onsubmit="handleEmailLogin(event)">
+          <div class="input-group">
+            <label for="email">이메일</label>
+            <input type="email" id="email" placeholder="hello@example.com" required />
+          </div>
+          <div class="input-group">
+            <label for="password">비밀번호</label>
+            <input type="password" id="password" placeholder="비밀번호를 입력해주세요" required />
+          </div>
+          <button type="submit" class="login-submit-btn">로그인</button>
+        </form>
+      </div>
+
+      <div class="login-footer-links">
+        <a href="FindPassword.html">비밀번호 찾기</a>
+        <span class="dot"></span>
+        <a href="Signup.html" class="signup-highlight">회원가입 →</a>
+      </div>
+    </div>
+  </section>
+
+  <div style="margin-top:56px;" id="footer-container"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // 카카오 초기화 확인 (중복 초기화 방지)
+    if (!Kakao.isInitialized()) {
+        Kakao.init('edcd2ceeefa1e65bb65dfa9e6a9de6aa');
+    }
+
+    function handleKakaoLogin() {
+      Kakao.Auth.authorize({
+        // 주의: 배포 시에는 'http://내도메인.com/oauth.html'로 수정해야 함
+        redirectUri: window.location.origin + '/web/oauth.html' 
+      });
+    }
+
+    function handleEmailLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      console.log('로그인 시도:', email);
+    }
+  </script>
+</body>
+</html>

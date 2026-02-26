@@ -1,0 +1,169 @@
+<!DOCTYPE html> 
+<html lang="ko"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>팝업 상세 - 소소팝업</title> 
+  <link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+ 
+  <!--헤더--> 
+  <div id="header-container" style="margin-bottom: 56px;"></div> 
+ 
+  <div style="padding: 5vw"> 
+  <!-- Main Content --> 
+  <div class="section" style="display:flex; flex-direction: column; gap: 40px; max-width: 1520px; padding: 0;"> 
+    <!-- Hero Image --> 
+    <div style="width: 100%;  
+            position: relative; 
+            aspect-ratio: 16 / 9;
+            overflow: hidden; 
+            "> 
+      <img src="images/olivebetter_poster1.jpg" alt="팝업 이미지" style="width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;"> 
+    </div> 
+
+    <div id="more-images" class="hidden-images" style="display: none; width: 100%;"> 
+      <div class="responsive-box"> 
+        <img src="images/olivebetter_poster2.jpg" alt="이미지 2"> 
+      </div> 
+    </div> 
+ 
+    <!-- 사진이 2개 이상인 경우 --> 
+    <button class="detailBtn" id="galleryBtn"><span style="font-weight: 700">▽ 사진 더보기</span></button> 
+ 
+    <div style="margin-top: 2vh;"> 
+    <!-- Title --> 
+      <h1 class="detail-title">올리브베러 웰니스 라운지 팝업</h1><br> 
+ 
+      <!-- Meta Information --> 
+      <div class="detail-meta"> 
+        <div class="detail-meta-item">2026.02.12 ~ 2026.03.09</div><br> 
+        <div class="detail-meta-item" style="margin-top: -18px;"> 
+          <span>올리브영N 성수 1F (성수역 4번 출구 도보 1분)
+          <button id="toggleMapBtn" class="detailBtn" style=" 
+            font-size: 9px; 
+            padding: 4px 8px; 
+            margin-left: 0; 
+            transform: translateY(-3px); 
+            ">▽ 지도 보기</button></span></div> 
+        <br> 
+      </div> 
+      <!-- Tags --> 
+      <div class="detail-tags"> 
+        <span class="tag">무료입장</span> 
+        <span class="tag filled">웰니스</span> 
+      </div> 
+      <div id="map-container" style="display: none; margin-top: 20px;"> 
+        <div id="map" style="width:100%; height:400px; border: 1px solid #ccc;"></div> 
+      </div> 
+    </div> 
+  </div> 
+ 
+  <div class="section" style="padding: 5vw; max-width: 1520px;"> 
+    <!-- Detail Content --> 
+    <div class="detail-content"> 
+ 
+      <!-- Info Sections --> 
+      <div class="detail-info-section"> 
+        <!-- 운영시간 --> 
+        <div class="info-block"> 
+          <h3>운영시간</h3> 
+          <ul> 
+            <li>매일 : 10:00 - 22:00</li>
+          </ul> 
+        </div> 
+ 
+        <!-- 입장료 --> 
+        <div class="info-block"> 
+          <h3>입장료</h3> 
+          <p>무료</p> 
+        </div> 
+ 
+        <!-- 팝업스토어 소개 --> 
+        <div class="info-block"> 
+          <h3>팝업스토어 소개</h3> 
+          <p> 
+            잠시 머무르는 것만으로도 충분한<br>
+            우리들의 NEW WELLNESS LOUNGE 🌿<br><br>
+            가벼운 한 입부터 잠시 멈추는 쉼,<br>
+            그리고 일상 속 작은 린지까지<br><br>
+            올리브베러와 함께 NEW 웰니스 모드 ON
+          </p> 
+        </div>
+ 
+        <!-- 출처 --> 
+        <div class="info-block"> 
+          <h3>출처</h3> 
+          <p> 
+            올리브베러 공식 인스타그램<br>
+            <a href="https://www.instagram.com/p/DUoqoRREodD/" target="_blank">공식 게시물 바로가기</a>
+          </p> 
+        </div> 
+      </div> 
+    </div> 
+  </div> 
+  </div> 
+   
+  <!--푸터--> 
+  <div style="margin-top:56px;" id="footer-container"></div>  
+ 
+  <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=db53bff428b8774aa9af0cfff1dae53e"></script> 
+  <script> 
+    var mapContainer = document.getElementById('map'),
+        mapOption = {  
+            center: new kakao.maps.LatLng(37.5447, 127.0557), // 올리브영N 성수
+            level: 3
+        }; 
+ 
+    var map = new kakao.maps.Map(mapContainer, mapOption);  
+ 
+    var markerPosition = new kakao.maps.LatLng(37.5447, 127.0557);  
+    var marker = new kakao.maps.Marker({ 
+        position: markerPosition 
+    }); 
+    marker.setMap(map); 
+  </script> 
+  <script> 
+    var btn = document.getElementById('toggleMapBtn'); 
+    var container = document.getElementById('map-container'); 
+    var isMapVisible = false; 
+    const galleryBtn = document.getElementById('galleryBtn'); 
+    const moreImages = document.getElementById('more-images'); 
+    let isExpanded = false; 
+ 
+    galleryBtn.onclick = function() { 
+      if (!isExpanded) { 
+          moreImages.style.display = 'block'; 
+          galleryBtn.innerText = '△ 사진 접기'; 
+          isExpanded = true; 
+      } else { 
+          moreImages.style.display = 'none'; 
+          galleryBtn.innerText = '▽ 사진 더보기'; 
+          window.scrollTo({ top: galleryBtn.offsetTop - 500, behavior: 'smooth' }); 
+          isExpanded = false; 
+      } 
+    }; 
+ 
+    btn.onclick = function() { 
+      if (!isMapVisible) { 
+          container.style.display = 'block'; 
+          btn.innerText = '△ 지도 접기'; 
+          map.relayout(); 
+          var moveLatLon = new kakao.maps.LatLng(37.5447, 127.0557); 
+          map.setCenter(moveLatLon); 
+          isMapVisible = true; 
+      } else { 
+          container.style.display = 'none'; 
+          btn.innerText = '▽ 지도 보기'; 
+          isMapVisible = false; 
+      } 
+    }; 
+  </script> 
+ 
+  <script src="script.js"></script> 
+</body> 
+</html>

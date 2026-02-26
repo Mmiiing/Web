@@ -1,0 +1,813 @@
+/* ══════════════════════════════════════════════
+   SOSO — Design Polish Patch
+   기존 레이아웃/컬러 유지 + 세련된 마감 처리
+   이 파일을 style.css 다음에 <link> 로 추가하세요
+══════════════════════════════════════════════ */
+
+/* ── 전역 렌더링 품질 ─────────────────────────── */
+*, *::before, *::after {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── CSS 변수 보강 ────────────────────────────── */
+:root {
+  --shadow-xs:  0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm:  0 4px 12px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
+  --shadow-md:  0 8px 28px rgba(0,0,0,0.09), 0 4px 8px rgba(0,0,0,0.04);
+  --shadow-lg:  0 20px 48px rgba(0,0,0,0.12), 0 8px 16px rgba(0,0,0,0.05);
+  --shadow-glow: 0 0 0 1px rgba(247,88,0,0.08), 0 8px 32px rgba(247,88,0,0.14);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ══════════════════════════════════════════════
+   HEADER / NAVBAR — 정제된 유리 효과
+══════════════════════════════════════════════ */
+
+#header,
+.navbar {
+  backdrop-filter: blur(0px) !important;
+  -webkit-backdrop-filter: blur(0px) !important;
+  transition: border-color .4s ease,
+              box-shadow .4s ease,
+              background .4s ease,
+              backdrop-filter .4s ease !important;
+  will-change: backdrop-filter;
+}
+
+#header.scrolled,
+.navbar.scrolled {
+  background: rgba(255,255,255,0.88) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border-color: rgba(0,0,0,0.06) !important;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04),
+              0 4px 24px rgba(0,0,0,0.05) !important;
+}
+
+/* 로고 hover 미세 글로우 */
+.logo {
+  transition: filter 0.3s ease;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 8px rgba(247,88,0,0.35));
+}
+
+/* Nav 링크 — 언더라인 애니메이션 더 부드럽게 */
+#header .nav-links button,
+.navbar .nav-links button {
+  transition: color .25s ease !important;
+  letter-spacing: 0.14em !important;
+}
+
+#header .nav-links button::after,
+.navbar .nav-links button::after {
+  transition: width .35s var(--ease-out-expo) !important;
+  height: 1px !important;
+  background: var(--accent) !important;
+}
+
+/* 로그인 버튼 — inner glow */
+.btn-login {
+  border-radius: 10px !important;
+  transition: background .25s ease,
+              color .25s ease,
+              box-shadow .25s ease,
+              transform .2s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.btn-login:hover {
+  background: var(--black) !important;
+  color: var(--white) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18) !important;
+  transform: translateY(-1px) !important;
+}
+
+.btn-login:active {
+  transform: translateY(0) !important;
+}
+
+/* 아이콘 버튼 */
+.icon-btn {
+  transition: background .2s ease, transform .2s ease !important;
+  border-radius: 10px !important;
+}
+
+.icon-btn:hover {
+  background: rgba(0,0,0,0.05) !important;
+  transform: translateY(-1px);
+}
+
+/* ══════════════════════════════════════════════
+   HERO SECTION — 뎁스 & 오버레이 개선
+══════════════════════════════════════════════ */
+
+/* 진행 바 — 더 얇고 선명하게 */
+.hero .progress-bar {
+  height: 2px !important;
+  background: rgba(255,255,255,0.9) !important;
+  box-shadow: 0 0 6px rgba(255,255,255,0.4);
+}
+
+/* 슬라이드 트랜지션 개선 */
+.slide {
+  transition: opacity 1.4s var(--ease-in-out-smooth),
+              transform 1.4s var(--ease-in-out-smooth) !important;
+}
+
+/* 히어로 왼쪽 이미지 패널 — 더 정교한 오버레이 */
+.hero .left::after {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.4) 100%
+  ) !important;
+}
+
+/* 왼쪽 텍스트 — 미세한 텍스트 그림자로 가독성 향상 */
+.left-text .headline {
+  text-shadow: 0 2px 24px rgba(0,0,0,0.3);
+}
+
+.left-text .eyebrow {
+  text-shadow: 0 1px 8px rgba(0,0,0,0.2);
+}
+
+/* 히어로 오른쪽 블랙 패널 — 극미세 노이즈 질감 */
+.hero .right {
+  background: #0a0a0a !important;
+}
+
+.hero .right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse 60% 40% at 30% 20%, rgba(247,88,0,0.025) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 70% 80%, rgba(200,169,110,0.02) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* 세로 중앙 구분선 — 더 정교하게 */
+.hero .divider {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255,255,255,0.04) 15%,
+    rgba(255,255,255,0.06) 50%,
+    rgba(255,255,255,0.04) 85%,
+    transparent 100%
+  ) !important;
+}
+
+/* 슬라이드 인디케이터 dots */
+.hero .dots .dot {
+  transition: background 0.4s ease, height 0.4s var(--ease-out-expo) !important;
+  border-radius: 3px !important;
+}
+
+.hero .dots .dot.active {
+  box-shadow: 0 0 8px rgba(247,88,0,0.5);
+}
+
+/* 히어로 박스 (4분할 박스들) */
+.box {
+  transition: transform 0.5s var(--ease-out-expo) !important;
+}
+
+.box:hover {
+  transform: translateY(-3px) !important;
+}
+
+.box-line {
+  transition: transform 0.55s var(--ease-out-expo) !important;
+}
+
+/* ══════════════════════════════════════════════
+   BANNER STRIP — 텍스트 glow
+══════════════════════════════════════════════ */
+
+.marquee-track span {
+  letter-spacing: 0.14em !important;
+  opacity: 0.85;
+}
+
+/* ══════════════════════════════════════════════
+   SECTION COMMON — 구분선 & 레이블
+══════════════════════════════════════════════ */
+
+.section + .section {
+  border-top: 1px solid rgba(0,0,0,0.06) !important;
+}
+
+/* 섹션 레이블 bullet — accent glow */
+.section-label .bullet,
+.dot {
+  background: var(--black) !important;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.06);
+}
+
+/* 섹션 헤딩 — reveal 애니메이션 개선 */
+.section-heading {
+  transition: opacity 0.8s var(--ease-out-expo),
+              transform 0.8s var(--ease-out-expo) !important;
+}
+
+/* ══════════════════════════════════════════════
+   CAROUSEL CARDS — 깊이감 & shadow 개선
+══════════════════════════════════════════════ */
+
+.card {
+  box-shadow: var(--shadow-md) !important;
+  transition: box-shadow 0.4s ease, transform 0.4s var(--ease-out-expo) !important;
+}
+
+.card-wrap {
+  transition: all 0.65s var(--ease-out-expo) !important;
+}
+
+/* 중앙 카드 강조 glow */
+.center-card .card {
+  box-shadow: 0 24px 56px rgba(0,0,0,0.16),
+              0 8px 16px rgba(0,0,0,0.08) !important;
+}
+
+/* 사이드 카드 오버레이 */
+.left-card .card-img::after,
+.right-card .card-img::after,
+.far-left-card .card-img::after,
+.far-right-card .card-img::after {
+  background: rgba(255,255,255,0.12) !important;
+  transition: background 0.4s ease;
+}
+
+/* 카드 오버레이 그라디언트 개선 */
+.card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.72) 0%,
+    rgba(0,0,0,0.32) 50%,
+    transparent 100%
+  ) !important;
+}
+
+/* 카드 뱃지 */
+.card-badge {
+  border-radius: 6px !important;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+/* 캐러셀 dots */
+.cdot {
+  transition: background .35s ease, transform .35s var(--ease-out-expo) !important;
+}
+
+.cdot.active {
+  box-shadow: 0 0 0 3px rgba(247,96,13,0.15);
+}
+
+/* 캐러셀 버튼 */
+.carousel-button {
+  border-radius: 50% !important;
+  transition: background 0.25s ease,
+              border-color 0.25s ease,
+              transform 0.25s ease,
+              box-shadow 0.25s ease !important;
+}
+
+.carousel-button:hover {
+  background: var(--black) !important;
+  border-color: var(--black) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+  transform: translateY(-1px);
+}
+
+.carousel-button:hover svg {
+  stroke: white !important;
+}
+
+.carousel-button svg {
+  transition: stroke 0.25s ease;
+}
+
+/* ══════════════════════════════════════════════
+   MCARD (Today 섹션) — hover shadow 개선
+══════════════════════════════════════════════ */
+
+.mcard {
+  transition: transform 0.35s var(--ease-out-expo) !important;
+}
+
+.mcard:hover {
+  transform: translateY(-8px) !important;
+}
+
+.mcard-thumb {
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.35s ease;
+}
+
+.mcard:hover .mcard-thumb {
+  box-shadow: var(--shadow-md);
+}
+
+.mcard-thumb img {
+  transition: transform 0.55s var(--ease-out-expo) !important;
+}
+
+.mcard:hover .mcard-thumb img {
+  transform: scale(1.06) !important;
+}
+
+/* Floating card */
+.mcard-float {
+  box-shadow: 0 8px 28px rgba(0,0,0,0.10),
+              0 2px 8px rgba(0,0,0,0.06) !important;
+  transition: box-shadow 0.3s ease, transform 0.3s ease !important;
+  border-radius: 18px !important;
+}
+
+.mcard-float:hover {
+  box-shadow: 0 16px 44px rgba(247,88,0,0.15),
+              0 4px 12px rgba(0,0,0,0.08) !important;
+  transform: translateY(-2px);
+}
+
+/* ══════════════════════════════════════════════
+   POPUP CARDS — accordion & hover 개선
+══════════════════════════════════════════════ */
+
+.popup-card {
+  transition: flex 0.45s var(--ease-out-expo),
+              opacity 0.3s ease !important;
+}
+
+.popup-thumb {
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease !important;
+}
+
+.popup-card:hover .popup-thumb {
+  box-shadow: var(--shadow-sm);
+}
+
+.popup-thumb::before {
+  font-size: 12px !important;
+  letter-spacing: 0.04em;
+  transition: opacity .3s ease, transform .35s var(--ease-out-expo) !important;
+}
+
+/* ══════════════════════════════════════════════
+   PARTNERSHIP CARDS — 경계선 & 전환 개선
+══════════════════════════════════════════════ */
+
+.partnership-card {
+  transition: background 0.35s ease,
+              color 0.35s ease,
+              box-shadow 0.35s ease !important;
+  border-color: rgba(0,0,0,0.08) !important;
+}
+
+.partnership-card:hover {
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12) !important;
+}
+
+.card-black:hover {
+  background: rgba(255,255,255,0.97) !important;
+}
+
+.partnership-card .card-arrow {
+  transition: transform 0.35s var(--ease-out-expo) !important;
+}
+
+.partnership-card:hover .card-arrow {
+  transform: translateX(6px) !important;
+}
+
+/* ══════════════════════════════════════════════
+   ABOUT PAGE — BLACKCARDS
+══════════════════════════════════════════════ */
+
+.blackcard-about {
+  background: #111111 !important;
+  border: 1px solid rgba(255,255,255,0.05) !important;
+  transition: transform 0.4s var(--ease-out-expo),
+              box-shadow 0.4s ease !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.blackcard-about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.blackcard-about:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 24px 56px rgba(0,0,0,0.3),
+              0 0 0 1px rgba(247,88,0,0.08) !important;
+}
+
+/* 별 아이콘 hover 시 pulse */
+.blackcard-about:hover + .blackcard-about-star,
+.blackcard-about-wrapper:hover .blackcard-about-star {
+  filter: drop-shadow(0 2px 12px rgba(247,88,0,0.7)) !important;
+  transform: rotate(15deg) scale(1.1);
+  transition: filter 0.4s ease, transform 0.4s var(--ease-out-expo);
+}
+
+.blackcard-about-star {
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+/* ══════════════════════════════════════════════
+   GRID CARDS (Content/Gallery)
+══════════════════════════════════════════════ */
+
+.grid .card {
+  transition: transform 0.4s var(--ease-out-expo),
+              box-shadow 0.4s ease !important;
+  overflow: hidden;
+}
+
+.grid .card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.card-bg {
+  transition: transform 0.6s var(--ease-out-expo) !important;
+}
+
+.card:hover .card-bg {
+  transform: scale(1.04) !important;
+}
+
+/* 카드 그라디언트 오버레이 개선 */
+.card::after {
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,0) 30%,
+    rgba(0,0,0,0.55) 100%
+  ) !important;
+  transition: opacity 0.35s ease;
+}
+
+.card:hover::after {
+  opacity: 0.9;
+}
+
+/* ══════════════════════════════════════════════
+   DETAIL PAGE — 버튼 & 메타 개선
+══════════════════════════════════════════════ */
+
+.btn-detail {
+  transition: transform 0.3s var(--ease-out-expo),
+              background 0.3s ease,
+              box-shadow 0.3s ease !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-detail:hover {
+  transform: scale(1.1) !important;
+  background: var(--orange) !important;
+  box-shadow: 0 8px 24px rgba(247,88,0,0.3) !important;
+}
+
+/* Detail image */
+.detail-image {
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.detail-image img {
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.detail-image:hover img {
+  transform: scale(1.02);
+}
+
+/* ══════════════════════════════════════════════
+   TAGS — 더 정제된 모습
+══════════════════════════════════════════════ */
+
+.tag,
+.tag-outline,
+.tag-fill,
+.tag--outline,
+.tag--filled {
+  transition: background 0.2s ease,
+              color 0.2s ease,
+              box-shadow 0.2s ease !important;
+  letter-spacing: 0.01em;
+}
+
+.tag-outline:hover {
+  background: var(--black) !important;
+  color: var(--white) !important;
+}
+
+.tag--filled:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15) !important;
+}
+
+/* D-day 태그 */
+.tag-dday {
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ══════════════════════════════════════════════
+   FORM — Support Page 개선
+══════════════════════════════════════════════ */
+
+.form-input {
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+.form-input:focus {
+  border-bottom-color: var(--accent) !important;
+  box-shadow: 0 1px 0 var(--accent) !important;
+}
+
+.form-textarea {
+  border-radius: 4px !important;
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+.form-textarea:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(247,88,0,0.08) !important;
+}
+
+/* Submit 버튼 — 세련된 hover */
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+  transition: background 0.35s ease,
+              transform 0.2s ease,
+              box-shadow 0.35s ease !important;
+  letter-spacing: 0.04em;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.submit-btn:hover {
+  background: #E04F00 !important;
+  box-shadow: 0 8px 24px rgba(247,88,0,0.28) !important;
+  transform: translateY(-1px) !important;
+}
+
+.submit-btn:active {
+  transform: translateY(0) !important;
+}
+
+/* 파일 업로드 박스 */
+.file-upload-box {
+  transition: border-color 0.3s ease,
+              box-shadow 0.3s ease !important;
+}
+
+.file-upload-box:hover {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(247,88,0,0.08) !important;
+}
+
+/* ══════════════════════════════════════════════
+   POPUP MODAL — 개선된 shadow
+══════════════════════════════════════════════ */
+
+.popup-overlay {
+  background: rgba(0,0,0,0.45) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.popup-content {
+  border-radius: 16px !important;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.2),
+              0 8px 24px rgba(0,0,0,0.08),
+              0 0 0 1px rgba(0,0,0,0.05) !important;
+}
+
+.popup-close {
+  border-radius: 10px !important;
+  transition: background 0.25s ease,
+              transform 0.2s ease,
+              box-shadow 0.25s ease !important;
+}
+
+.popup-close:hover {
+  background: #E04F00 !important;
+  box-shadow: 0 4px 16px rgba(247,88,0,0.28) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ══════════════════════════════════════════════
+   LOADER — 배경 품질
+══════════════════════════════════════════════ */
+
+.page-loader {
+  background: #FAFAFA !important;
+}
+
+/* ══════════════════════════════════════════════
+   SCROLLING TEXT — 더 선명한 경계 페이드
+══════════════════════════════════════════════ */
+
+.scrolling-text-container {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 8%,
+    black 92%,
+    transparent 100%
+  );
+}
+
+/* ══════════════════════════════════════════════
+   FOOTER — 미세한 상단 그라디언트
+══════════════════════════════════════════════ */
+
+footer {
+  border-top: 1px solid rgba(0,0,0,0.07) !important;
+  background: #FDFDFD !important;
+}
+
+footer .footer-links button {
+  transition: color 0.2s ease,
+              transform 0.2s ease !important;
+}
+
+footer .footer-links button:hover {
+  color: var(--black) !important;
+  transform: translateX(1px) !important;
+}
+
+/* ══════════════════════════════════════════════
+   FUTURE SECTION — 텍스트 개선
+══════════════════════════════════════════════ */
+
+.future-title {
+  line-height: 1.15 !important;
+}
+
+/* ══════════════════════════════════════════════
+   REVEAL ANIMATIONS — 더 부드럽게
+══════════════════════════════════════════════ */
+
+.reveal {
+  transition: opacity 0.7s var(--ease-out-expo),
+              transform 0.7s var(--ease-out-expo) !important;
+}
+
+/* ══════════════════════════════════════════════
+   ORB ANIMATIONS — 더 자연스럽게
+══════════════════════════════════════════════ */
+
+@keyframes orbFloat {
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(12px, 20px) scale(1.06); }
+  66%  { transform: translate(-8px, 14px) scale(0.97); }
+  100% { transform: translate(20px, 30px) scale(1.1); }
+}
+
+/* ══════════════════════════════════════════════
+   SOSOPICK SECTION — 이미지 개선
+══════════════════════════════════════════════ */
+
+.sosopick-img {
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.5s var(--ease-out-expo),
+              box-shadow 0.5s ease !important;
+}
+
+.sosopick-img:hover {
+  transform: translateY(-6px) scale(1.01) !important;
+  box-shadow: 0 32px 72px rgba(0,0,0,0.15),
+              0 8px 24px rgba(0,0,0,0.08) !important;
+}
+
+/* ══════════════════════════════════════════════
+   선택 색상 (text selection)
+══════════════════════════════════════════════ */
+
+::selection {
+  background: rgba(247, 88, 0, 0.15);
+  color: var(--black);
+}
+
+::-moz-selection {
+  background: rgba(247, 88, 0, 0.15);
+  color: var(--black);
+}
+
+/* ══════════════════════════════════════════════
+   스크롤바 — 미니멀하게
+══════════════════════════════════════════════ */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.15);
+  border-radius: 3px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.3);
+}
+
+/* ══════════════════════════════════════════════
+   MOBILE 최적화 — 터치 효과 개선
+══════════════════════════════════════════════ */
+
+@media (hover: none) and (pointer: coarse) {
+  .mcard:active {
+    transform: scale(0.97) translateY(0) !important;
+  }
+  
+  .card:active {
+    transform: scale(0.98) !important;
+  }
+  
+  .btn-detail:active {
+    transform: scale(0.95) !important;
+    box-shadow: var(--shadow-sm) !important;
+  }
+  
+  /* 모바일에서 blur 효과 경량화 */
+  #header.scrolled,
+  .navbar.scrolled {
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+  }
+  
+  .popup-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════
+   Focus 접근성 — 키보드 네비게이션
+══════════════════════════════════════════════ */
+
+*:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px !important;
+  border-radius: 4px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  box-shadow: 0 0 0 3px rgba(247,88,0,0.2) !important;
+}

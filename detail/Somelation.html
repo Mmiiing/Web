@@ -1,0 +1,172 @@
+<!DOCTYPE html> 
+<html lang="ko"> 
+<head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>팝업 상세 - 소소팝업</title> 
+  <link rel="stylesheet" href="style.css"> 
+</head> 
+<body> 
+ 
+  <!--헤더--> 
+  <div id="header-container" style="margin-bottom: 56px;"></div> 
+ 
+  <div style="padding: 5vw"> 
+  <!-- Main Content --> 
+  <div class="section" style="display:flex; flex-direction: column; gap: 40px; max-width: 1520px; padding: 0;"> 
+    <!-- Hero Image --> 
+    <div style="width: 100%;  
+            position: relative; 
+            aspect-ratio: 16 / 9;
+            overflow: hidden; 
+            "> 
+      <img src="images/somelation_poster1.jpg" alt="팝업 이미지" style="width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;"> 
+    </div> 
+
+    <div id="more-images" class="hidden-images" style="display: none; width: 100%;"> 
+      <div class="responsive-box"> 
+        <img src="images/somelation_poster2.jpg" alt="이미지 2"> 
+      </div> 
+      <div class="responsive-box"> 
+        <img src="images/somelation_poster3.jpg" alt="이미지 3"> 
+      </div> 
+    </div> 
+ 
+    <!-- 사진이 2개 이상인 경우 --> 
+    <button class="detailBtn" id="galleryBtn"><span style="font-weight: 700">▽ 사진 더보기</span></button> 
+ 
+    <div style="margin-top: 2vh;"> 
+    <!-- Title --> 
+      <h1 class="detail-title">소멸의 시학: 삭는 미술에 대하여</h1><br> 
+ 
+      <!-- Meta Information --> 
+      <div class="detail-meta"> 
+        <div class="detail-meta-item">2026.01.30 ~ 2026.05.03</div><br> 
+        <div class="detail-meta-item" style="margin-top: -18px;"> 
+          <span>서울 종로구 삼청로 30 국립현대미술관 서울관
+          <button id="toggleMapBtn" class="detailBtn" style=" 
+            font-size: 9px; 
+            padding: 4px 8px; 
+            margin-left: 0; 
+            transform: translateY(-3px); 
+            ">▽ 지도 보기</button></span></div> 
+        <br> 
+      </div> 
+      <!-- Tags --> 
+      <div class="detail-tags"> 
+        <span class="tag">전시</span> 
+        <span class="tag filled">사색적인</span> 
+      </div> 
+      <div id="map-container" style="display: none; margin-top: 20px;"> 
+        <div id="map" style="width:100%; height:400px; border: 1px solid #ccc;"></div> 
+      </div> 
+    </div> 
+  </div> 
+ 
+  <div class="section" style="padding: 5vw; max-width: 1520px;"> 
+    <!-- Detail Content --> 
+    <div class="detail-content"> 
+ 
+      <!-- Info Sections --> 
+      <div class="detail-info-section"> 
+        <!-- 운영시간 --> 
+        <div class="info-block"> 
+          <h3>운영시간</h3> 
+          <ul> 
+            <li>월 ~ 일 : 10:00 - 18:00</li>
+          </ul> 
+        </div> 
+ 
+        <!-- 입장료 --> 
+        <div class="info-block"> 
+          <h3>입장료</h3> 
+          <p>2,000원</p> 
+        </div> 
+ 
+        <!-- 전시 소개 --> 
+        <div class="info-block"> 
+          <h3>전시 소개</h3> 
+          <p> 
+            뛰어난 작품을 불후의 명작이라고 부른다. 이때 불후(不朽)는 썩지 아니함이라는 뜻을 갖고 있다. 훌륭한 작품이란 곧 변하지 않을 혹은 변해서는 안 될 작품이라면, 굳이 변하고 사라질 작품을 만드는 이유는 무엇일까?<br><br>
+            «소멸의 시학: 삭는 미술에 대하여»는 언젠가 썩어갈 운명을 시인하는 작품, 차라리 무엇도 남기지 않기로 마음먹은 작품, 자신의 분해를 공연히 상연하는 작품을 '삭는 미술'이라는 이름으로 묶어 소개한다. 오늘날 폭발적으로 분출한 인간중심주의에 대한 비판과 첨단의 자본주의, 기술만능주의에 대한 반발과 함께 변화하고 있는 작품의 양상을 살펴보고, 그로부터 당면한 위기를 헤쳐갈 지혜를 구하기 위해서다.<br><br>
+            '삭다'라는 우리말에는 '썩은 것처럼 되다', '생기를 잃다'와 더불어 '소화되다', '발효되어 맛이 들다'라는 의미가 담겨 있다. 이 단어는 오늘날 작품의 변화를 해석하는 데 유효한 통로를 제공한다. 썩는다는 표현에 담긴 부정적 함의를 넘어 에너지의 하강과 상승을 모두 포괄하고, 발효와 같이 인간이 아닌 존재와 협력하여 이루는 질적 고양을 떠올리게 한다는 점에서다.<br><br>
+            창조하는 인간의 증거로서 '작품'이 삭아갈 때 무슨 일이 일어날까? '작품'이 허물어진 곳에 풀이 자라고 바람이 불고 보이지 않는 생명이 움직이기 시작한다면 그것을 다시 '작품'이라고 불러도 될까? 그때 그 '작품'은 누구의 것일까?<br><br>
+            불후의 명작들의 수장고로서 미술관은 위대한 작품들의 가치를 변함없이 지키는 데 헌신해왔다. 삭는 미술은 묻는다. 인간을 넘어 다양한 존재와 함께 살아가기 위해 자신을 삭히기로 마음먹은 작품을 받아들일 준비가 되어 있느냐고. 수상한 계절이 이어지는 오늘, 더 잘 보존하기보다 더 잘 분해하는 법을 고민해야 할 때임을 인정할 수 있겠냐고.
+          </p> 
+        </div>
+ 
+        <!-- 출처 --> 
+        <div class="info-block"> 
+          <h3>출처</h3> 
+          <p> 
+            국립현대미술관(MMCA)<br>
+            <a href="https://www.mmca.go.kr/exhibitions/exhibitionsDetail.do?exhFlag=1&exhId=202511280002008" target="_blank">전시 공식 페이지 바로가기</a>
+          </p> 
+        </div> 
+      </div> 
+    </div> 
+  </div> 
+  </div> 
+   
+  <!--푸터--> 
+  <div style="margin-top:56px;" id="footer-container"></div>  
+ 
+  <script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=db53bff428b8774aa9af0cfff1dae53e"></script> 
+  <script> 
+    var mapContainer = document.getElementById('map'),
+        mapOption = {  
+            center: new kakao.maps.LatLng(37.5789, 126.9798), // 국립현대미술관 서울관
+            level: 3
+        }; 
+ 
+    var map = new kakao.maps.Map(mapContainer, mapOption);  
+ 
+    var markerPosition = new kakao.maps.LatLng(37.5789, 126.9798);  
+    var marker = new kakao.maps.Marker({ 
+        position: markerPosition 
+    }); 
+    marker.setMap(map); 
+  </script> 
+  <script> 
+    var btn = document.getElementById('toggleMapBtn'); 
+    var container = document.getElementById('map-container'); 
+    var isMapVisible = false; 
+    const galleryBtn = document.getElementById('galleryBtn'); 
+    const moreImages = document.getElementById('more-images'); 
+    let isExpanded = false; 
+ 
+    galleryBtn.onclick = function() { 
+      if (!isExpanded) { 
+          moreImages.style.display = 'block'; 
+          galleryBtn.innerText = '△ 사진 접기'; 
+          isExpanded = true; 
+      } else { 
+          moreImages.style.display = 'none'; 
+          galleryBtn.innerText = '▽ 사진 더보기'; 
+          window.scrollTo({ top: galleryBtn.offsetTop - 500, behavior: 'smooth' }); 
+          isExpanded = false; 
+      } 
+    }; 
+ 
+    btn.onclick = function() { 
+      if (!isMapVisible) { 
+          container.style.display = 'block'; 
+          btn.innerText = '△ 지도 접기'; 
+          map.relayout(); 
+          var moveLatLon = new kakao.maps.LatLng(37.5789, 126.9798); 
+          map.setCenter(moveLatLon); 
+          isMapVisible = true; 
+      } else { 
+          container.style.display = 'none'; 
+          btn.innerText = '▽ 지도 보기'; 
+          isMapVisible = false; 
+      } 
+    }; 
+  </script> 
+ 
+  <script src="script.js"></script> 
+</body> 
+</html>

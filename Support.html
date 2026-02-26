@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소소팝업 — 맨날 똑같은 팝업 가게?</title>
+  <link rel="preload" href="fonts/HSSanTokki2.0(2024).ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!--헤더-->
+  <div id="header-container" style="margin-bottom: 56px;"></div>
+    
+  <div class="section" data-observe>
+    <!-- Section Header-->
+    <div class="section-label">
+      <div class="bullet"></div>
+      <span>신선한, 사소한, 소소한 팝업을 모아</span>
+    </div>
+    <h2 class="section-heading">팝업 제휴 및 제보</h2>
+
+    <!-- Partnership Section -->
+    <div class="partnership-card card-white" id="partnershipCard">
+      <div class="card-content">
+        <h2 class="card-title">브랜드 파트너십 맺기</h2>
+        <p class="card-description">소소 파트너에서 팝업스토어를 등록해 보세요!</p>
+      </div>
+      <div class="card-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Report Section -->
+    <div class="partnership-card card-white" onclick="location.href='Support2.html'">
+      <div class="card-content">
+        <h2 class="card-title">소소한 팝업 제보하기</h2>
+        <p class="card-description">나만 알고 있는 소소한 팝업을 제보해 보세요!</p>
+      </div>
+      <div class="card-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Popup Modal -->
+  <div class="popup-overlay hidden" id="popupOverlay">
+    <div class="popup-content">
+      <div class="popup-message">
+        <p>비즈니스용 계정으로 로그인하세요</p>
+      </div>
+      <button class="popup-close" id="popupClose">
+        확인
+      </button>
+    </div>
+  </div>
+
+  <!--푸터-->
+  <div style="margin-top:56px;" id="footer-container"></div> 
+
+  <script src="script.js"></script>
+</body>
+</html>

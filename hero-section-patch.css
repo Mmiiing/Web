@@ -1,0 +1,354 @@
+/* ══════════════════════════════════════════════
+   SOSO — HERO SECTION UNIFIED PATCH
+   1. 히어로 배경 흰색 + 좌우 패딩 통일
+   2. 박스 카드 타이틀/태그 항상 표시
+   3. 호버 shimmer + lift 효과
+   4. 모바일 column 레이아웃
+══════════════════════════════════════════════ */
+
+/* ════════════════════════════════════════════
+   PART 1 — 히어로 레이아웃 & 배경
+════════════════════════════════════════════ */
+
+.mainpage {
+  padding-left: 15vw;
+  padding-right: 15vw;
+}
+
+/* section 컨테이너 패딩 제거 */
+/* :has(.hero) → 호환성 문제로 .section-hero 클래스로 대체 */
+.section-hero {
+  padding: 0;
+  max-width: 100%;
+  min-height: unset;
+  overflow: hidden;
+  height: auto;
+}
+
+/* 히어로 전체 */
+.hero {
+  display: flex;
+  width: 100%;
+  height: auto;
+  min-height: 480px;
+  aspect-ratio: 16 / 9;
+}
+
+/* 왼쪽 슬라이드 패널 */
+.hero .left {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 슬라이드 배경 그라디언트 */
+.slide-1 {
+  background-image: radial-gradient(
+    ellipse at 30% 40%,
+    #e8ddd0 0%,
+    #c4a98a 40%,
+    #7a5a3c 100%
+  );
+}
+.slide-2 {
+  background-image: radial-gradient(
+    ellipse at 70% 30%,
+    #ccddd8 0%,
+    #88b0a4 40%,
+    #2e5a4e 100%
+  );
+}
+.slide-3 {
+  background-image: radial-gradient(
+    ellipse at 50% 60%,
+    #d4c8e0 0%,
+    #9a7ab0 40%,
+    #3c2a5a 100%
+  );
+}
+
+/* 오른쪽 패널 */
+.hero .right {
+  width: 50%;
+  background: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+/* 히어로 right 패널 카드: 1:1 비율 */
+.hero .right .popup-thumb {
+  aspect-ratio: 1 / 1;
+}
+
+/* 세로 구분선 */
+.hero .divider {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.08) 20%,
+    rgba(255, 255, 255, 0.08) 80%,
+    transparent
+  );
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ════════════════════════════════════════════
+   PART 2 — 박스 카드: 태그 & 타이틀 항상 표시
+════════════════════════════════════════════ */
+
+.box-tag {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s, transform 0.3s, color 0.3s;
+}
+
+.box-title {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s, transform 0.3s, color 0.3s;
+}
+
+.box:hover .box-tag,
+.box:hover .box-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.box:hover .box-title {
+  color: #ffffff;
+}
+
+.box-tl:hover .box-tag { color: #c8a96e; }
+.box-tr:hover .box-tag { color: #6ea8c8; }
+.box-bl:hover .box-tag { color: #a86ec8; }
+.box-br:hover .box-tag { color: #6ec8a0; }
+
+/* ════════════════════════════════════════════
+   PART 3 — 호버 효과: shimmer + lift
+════════════════════════════════════════════ */
+
+.box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 50%,
+    transparent 70%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  background-position: 200% 0;
+  transition: background-position 0.6s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.box:hover::after {
+  background-position: -50% 0;
+}
+
+.box:hover {
+  transform: translateY(-4px) scale(1.015) !important;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  z-index: 5;
+}
+
+.box:hover .box-num {
+  color: rgba(255, 255, 255, 0.12);
+  transition: color 0.3s;
+}
+
+.box:hover .box-line {
+  transform: scaleX(1);
+}
+
+/* ════════════════════════════════════════════
+   PART 4 — 반응형: 태블릿 (1024px 이하)
+════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .mainpage {
+    padding-left: 5vw;
+    padding-right: 5vw;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  .hero .left {
+    width: 50%;
+  }
+}
+
+/* ════════════════════════════════════════════
+   PART 5 — 반응형: 모바일 column 전환 (768px 이하)
+════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  .section-hero {
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .mainpage {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* 세로(column) 전환 */
+  .hero {
+    flex-direction: column;
+    height: auto;
+    min-height: unset;
+    aspect-ratio: unset;
+    background: #ffffff;
+  }
+
+  /* 왼쪽 — 상단 슬라이드 영역: full width */
+  .hero .left {
+    width: 100%;
+    height: 100vw;
+    min-height: unset;
+    max-height: unset;
+    flex-shrink: 0;
+  }
+
+  /* 오른쪽 — 하단 카드 영역: 좌우상하 패딩 */
+  .hero .right {
+    width: 100%;
+    flex: 1;
+    min-height: unset;
+    padding: 16px 16px 24px !important;
+    box-sizing: border-box;
+  }
+
+  /* 세로 구분선 숨김 */
+  .hero .divider {
+    display: none;
+  }
+
+  /* 모바일에서 nav-links 숨김 */
+  .hero .nav-strip .nav-links {
+    display: none;
+  }
+
+  .nav-strip {
+    padding: 0 20px;
+    height: 44px;
+  }
+
+  /* 좌측 텍스트 */
+  .left-text {
+    bottom: 28px;
+    left: 24px;
+  }
+
+  .left-text .headline {
+    font-size: clamp(32px, 8vw, 52px);
+  }
+
+  .left-text .eyebrow {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+
+  .left-text .sub {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+
+  /* 닷 인디케이터 */
+  .hero .dots {
+    bottom: 28px;
+    right: 20px;
+  }
+
+  /* 라벨/넘버 rows */
+  .label-col {
+    font-size: clamp(6px, 1.2vw, 9px);
+    padding-top: 5px;
+  }
+
+  .num-col {
+    font-size: clamp(5px, 1vw, 8px);
+  }
+}
+
+/* ════════════════════════════════════════════
+   PART 6 — 반응형: 소형 모바일 (480px 이하)
+════════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .hero .left {
+    height: 100vw;
+    min-height: unset;
+    max-height: unset;
+  }
+
+  .hero .right {
+    padding: 12px 12px 20px !important;
+  }
+
+  .left-text {
+    bottom: 20px;
+    left: 18px;
+  }
+
+  .left-text .headline {
+    font-size: clamp(26px, 9vw, 40px);
+    line-height: 0.93;
+  }
+
+  .left-text .eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    margin-bottom: 6px;
+  }
+
+  .left-text .sub {
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  .hero .dots {
+    bottom: 22px;
+    right: 16px;
+    gap: 6px;
+  }
+
+  .hero .dots .dot        { height: 16px; }
+  .hero .dots .dot.active { height: 24px; }
+
+  .box-num   { font-size: clamp(22px, 5vw, 36px); }
+  .box-title { font-size: clamp(14px, 3.5vw, 22px); }
+  .box-tag   { font-size: clamp(6px, 1.2vw, 9px); }
+}
+
+/* ════════════════════════════════════════════
+   PART 7 — 반응형: 초소형 (360px 이하)
+════════════════════════════════════════════ */
+@media (max-width: 360px) {
+  .hero .left {
+    height: 100vw;
+  }
+
+  .hero .right {
+    padding: 10px 10px 16px !important;
+  }
+
+  .left-text .headline {
+    font-size: clamp(22px, 10vw, 34px);
+  }
+}
